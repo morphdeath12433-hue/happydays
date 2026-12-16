@@ -1,0 +1,1 @@
+window.HD_ACTIVE_MODS=window.HD_ACTIVE_MODS||{},window.HD_ACTIVE_MODS.fanfare=!0;
