@@ -35,16 +35,16 @@
 #screenEditor .grid-2 > .form-group > input[type="date"]#eventDateInput,
 #screenEditor .grid-2 > .form-group > .toggle-row,
 #screenEditor .grid-2 > .hd-pers-col > .toggle-row {
-  height: 40px !important;
-  min-height: 40px !important;
-  max-height: 40px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
   margin: 0 !important;
   box-sizing: border-box !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
 }
 #screenEditor .grid-2 > .form-group > input[type="date"]#eventDateInput {
   padding: 0 10px !important;
-  line-height: 38px !important;
+  line-height: 40px !important;
   width: 100% !important;
 }
 #screenEditor .grid-2 > .form-group > .toggle-row,
@@ -72,13 +72,13 @@
   justify-content: space-between !important;
   gap: 8px !important;
   width: 100% !important;
-  height: 40px !important;
-  min-height: 40px !important;
-  max-height: 40px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
   padding: 0 10px !important;
   margin: 0 0 6px 0 !important;
   box-sizing: border-box !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
 }
 #screenEditor .toggle-row:last-child { margin-bottom: 0 !important; }
 #screenEditor .toggle-row > div:first-child,
@@ -122,19 +122,19 @@ body #screenEditor .toggle-row input[type="checkbox"] { margin: 0 0 0 auto !impo
 }
 #screenEditor .grid-2 > .form-group.hd-inline-add > .btn-add {
   flex: 0 0 auto !important;
-  height: 36px !important;
+  height: 42px !important;
   padding: 0 14px !important;
 }
 #screenEditor .grid-2 > select,
 #screenEditor .grid-2 > .form-group > input[type="text"],
 #screenEditor .grid-2 > .form-group > input[type="color"],
 #screenEditor .grid-2 > .form-group > select {
-  height: 36px !important;
+  height: 42px !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
 #screenEditor .grid-2 > .form-group > input[type="range"] {
-  height: 36px !important;
+  height: 42px !important;
   margin: 0 !important;
 }
 

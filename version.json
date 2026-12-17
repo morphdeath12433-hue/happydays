@@ -1,0 +1,8 @@
+{
+  "version": "0.0005",
+  "versionCode": 5,
+  "publishedAt": "2026-12-18",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0005/happydays-0.0005.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0005",
+  "notes": "Версия 0.0005: единые размеры и выравнивание полей, читаемая тёмная тема без белых фонов, увеличенная верхняя панель, автоматическая проверка обновлений и публикация APK."
+}
