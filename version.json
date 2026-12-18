@@ -1,8 +1,8 @@
 {
-  "version": "0.0007",
-  "versionCode": 7,
-  "publishedAt": "2026-12-18",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0007/happydays-0.0007.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0007",
-  "notes": "Версия 0.0007: новая мобильная шапка (логотип, тема, вход, подпись HappyDays, горизонтальное меню и баланс), компактные кнопки формата 42px, ровные отступы в вебе и на мобильных, возвращены переключатели сезонов, добавлены лёгкие эффекты нажатия кнопок."
+  "version": "0.0008",
+  "versionCode": 8,
+  "publishedAt": "2026-12-19",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0008/happydays-0.0008.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0008",
+  "notes": "Версия 0.0008: логотип с подписью перенесён в самый верх шапки, соседние тумблеры объединены в общую подложку с разделителем, исправлены отступы, Premium вверху редактора. Альбом гостей: починены видео и галерея, нативные камера и селфи для Android и iOS. Исправлены форма кнопок-пилюль в приглашении, активные вкладки, гостевые списки без имени и лишнее мероприятие в сводке."
 }
