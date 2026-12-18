@@ -1,8 +1,8 @@
 {
-  "version": "0.0006",
-  "versionCode": 6,
+  "version": "0.0007",
+  "versionCode": 7,
   "publishedAt": "2026-12-18",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0006/happydays-0.0006.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0006",
-  "notes": "Версия 0.0006: кнопки формата праздника стали крупными и в столбик, выровнены отступы подписей и ячеек, исправлено положение круглешка тумблеров, логотип поднят над подписью в шапке."
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0007/happydays-0.0007.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0007",
+  "notes": "Версия 0.0007: новая мобильная шапка (логотип, тема, вход, подпись HappyDays, горизонтальное меню и баланс), компактные кнопки формата 42px, ровные отступы в вебе и на мобильных, возвращены переключатели сезонов, добавлены лёгкие эффекты нажатия кнопок."
 }
