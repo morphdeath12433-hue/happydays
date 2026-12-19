@@ -2,8 +2,8 @@
   "version": "0.0017",
   "versionCode": 10,
   "publishedAt": "2026-12-19",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0017/happydays-0.0017.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0017",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays-source/releases/download/v0.0017/happydays-0.0017.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays-source/releases/tag/v0.0017",
   "notes": {
     "ru": "Версия 0.0017: водяной знак на видео в альбоме, комментарии под фото и видео для авторизованных гостей, нативное превью видео, новая шапка, скруглённый профиль, полная табличка регистрации, исправленная стена комментариев и обновлённый прокручиваемый патчноут с историей версий.",
     "fix": [
