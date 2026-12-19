@@ -1,12 +1,13 @@
 {
-  "version": "0.0046",
-  "versionCode": 36,
+  "version": "0.0047",
+  "versionCode": 37,
   "publishedAt": "2026-12-20",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0046/happydays-0.0046.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0046",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0047/happydays-0.0047.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0047",
   "notes": {
-    "fix": [
-      "Логотип, иконки приложения, splash-экраны и уведомления пересобраны из исходника 4K — устранена размытость."
+    "changes": [
+      "Иконка приложения переработана: на рабочем столе теперь крупный золотой конверт без мелкой подписи на тёмном фоне.",
+      "В шапке приложения убрано текстовое название HappyDays, логотип стал крупнее."
     ]
   },
   "history": [
@@ -400,6 +401,16 @@
       "notes": {
         "fix": [
           "Логотип, иконки приложения, splash-экраны и уведомления пересобраны из исходника 4K — устранена размытость."
+        ]
+      }
+    },
+    {
+      "version": "0.0047",
+      "publishedAt": "2026-12-20",
+      "notes": {
+        "changes": [
+          "Иконка приложения переработана: на рабочем столе теперь крупный золотой конверт без мелкой подписи на тёмном фоне.",
+          "В шапке приложения убрано текстовое название HappyDays, логотип стал крупнее."
         ]
       }
     }
