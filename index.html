@@ -4,79 +4,94 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>HappyDays</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261219r" />
+  <link rel="stylesheet" href="css/styles.css?v=20261219s" />
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>
+    (function(){try{if(localStorage.getItem("hd_editor_theme")==="dark"){var d=document.documentElement;d.classList.add("hd-dark");d.classList.add("hd-dark-pre");}}catch(e){}})();
+  </script>
+  <style id="hdEarlyThemeCss">
+    html.hd-dark-pre{background:#0b0f19!important;color-scheme:dark;}
+    html.hd-dark-pre body{background:#0b0f19!important;color:#f1f5f9!important;}
+    html.hd-dark-pre #authGate{background:#090d16!important;}
+    html.hd-dark-pre #authGate>div{background:#1e293b!important;border-color:#334155!important;color:#f1f5f9!important;}
+    html.hd-dark-pre header,html.hd-dark-pre .screen-tabs{background:#111827!important;border-color:#1f2937!important;color:#f8fafc!important;}
+    html.hd-dark-pre #screenEditor .step-card,html.hd-dark-pre #screenPool .step-card,html.hd-dark-pre #screenDashboard .step-card{background:#111827!important;border-color:#1f2937!important;color:#f1f5f9!important;}
+    html.hd-dark-pre #screenEditor .step-title,html.hd-dark-pre #screenPool .step-title,html.hd-dark-pre #screenDashboard .step-title{background:rgba(99,102,241,0.16)!important;color:#c7d2fe!important;}
+    html.hd-dark-pre #screenEditor input:not([type=color]):not([type=checkbox]):not([type=range]),html.hd-dark-pre #screenEditor textarea,html.hd-dark-pre #screenEditor select,html.hd-dark-pre #screenPool input{background:#1e293b!important;border-color:#334155!important;color:#f8fafc!important;}
+    html.hd-dark-pre .toggle-row,html.hd-dark-pre .pill-btn,html.hd-dark-pre .tab-btn{background:#1e293b!important;border-color:#334155!important;color:#e2e8f0!important;}
+    html.hd-dark-pre .pill-btn.active,html.hd-dark-pre .tab-btn.active{background:#4f46e5!important;border-color:#4f46e5!important;color:#fff!important;}
+    html.hd-dark-pre #editorDraftBanner,html.hd-dark-pre #poolDraftBanner{background:transparent!important;border:none!important;}
+    html.hd-dark-pre #editorDraftBanner>div,html.hd-dark-pre #poolDraftBanner>div{background:#1e293b!important;border-color:#475569!important;color:#f1f5f9!important;}
+    html.hd-dark-pre #editorDraftBanner>div>div,html.hd-dark-pre #editorDraftBanner strong,html.hd-dark-pre #poolDraftBanner>div>div,html.hd-dark-pre #poolDraftBanner strong{color:#f1f5f9!important;}
+  </style>
 </head>
 <body>
   <div id="appRoot"></div>
-  <script src="core/version.js?v=20261219r"></script>
-  <script src="core/stability.js?v=20261219r"></script>
-  <script src="core/hd_core.js?v=20261219r"></script>
-  <script src="core/template_dom.js?v=20261219r"></script>
-  <script src="core/engine.js?v=20261219r"></script>
-  <script src="core/hd_bridge.js?v=20261219r"></script>
-  <script src="core/features.js?v=20261219r"></script>
-  <script src="core/cart.js?v=20261219r"></script>
-  <script src="core/responsive.js?v=20261219r"></script>
-  <script src="core/perf_guard.js?v=20261219r"></script>
-  <script src="core/mobile_ui.js?v=20261219r"></script>
-  <script src="core/security.js?v=20261219r"></script>
-  <script src="core/privacy_rules.js?v=20261219r"></script>
-  <script src="core/input_limits.js?v=20261219r"></script>
-  <script src="core/compact_editor.js?v=20261219r"></script>
-  <script src="mods/cloud.js?v=20261219r"></script>
-  <script src="mods/guests.js?v=20261219r"></script>
-  <script src="mods/introfx.js?v=20261219r"></script>
-  <script src="mods/weather_seasons.js?v=20261219r"></script>
-  <script src="mods/runaway_no.js?v=20261219r"></script>
-  <script src="mods/locationfx.js?v=20261219r"></script>
-  <script src="mods/audiofx.js?v=20261219r"></script>
-  <script src="mods/rsvp_sync.js?v=20261219r"></script>
-  <script src="core/celebration_engine.js?v=20261219r"></script>
-  <script src="mods/fanfare.js?v=20261219r"></script>
-  <script src="mods/fireworks.js?v=20261219r"></script>
-  <script src="mods/ribbons.js?v=20261219r"></script>
-  <script src="mods/fireworks_click.js?v=20261219r"></script>
-  <script src="mods/wishlist.js?v=20261219r"></script>
-  <script src="mods/organizer_dash.js?v=20261219r"></script>
-  <script src="mods/navigation_ux.js?v=20261219r"></script>
-  <script src="mods/birthday_bonus.js?v=20261219r"></script>
-  <script src="mods/wall_and_extras.js?v=20261219r"></script>
-  <script src="mods/device_lock.js?v=20261219r"></script>
-  <script src="mods/drafts_autosave.js?v=20261219r"></script>
-  <script src="mods/custom_bg.js?v=20261219r"></script>
-  <script src="mods/vip_fonts.js?v=20261219r"></script>
-  <script src="mods/emoji_text.js?v=20261219r"></script>
-  <script src="mods/mode_poll.js?v=20261219r"></script>
-  <script src="mods/share_center.js?v=20261219r"></script>
-  <script src="mods/auth_oauth.js?v=20261219r"></script>
-  <script src="core/start_preview.js?v=20261219r"></script>
-  <script src="mods/wax_seal_3d.js?v=20261219r"></script>
-  <script src="mods/travel_picker.js?v=20261219r"></script>
-  <script src="mods/intro_curtains.js?v=20261219r"></script>
-  <script src="mods/intro_giftbox.js?v=20261219r"></script>
-  <script src="mods/intro_blinds.js?v=20261219r"></script>
-  <script src="mods/qr_pass.js?v=20261219r"></script>
-  <script src="core/native_bridge.js?v=20261219r"></script>
-  <script src="mods/party_roles.js?v=20261219r"></script>
-  <script src="mods/combo_discount.js?v=20261219r"></script>
-  <script src="core/feature_flags.js?v=20261219r"></script>
-<script src="core/perf_manager.js?v=20261219r"></script>
-<script src="mods/brand_assets.js?v=20261219r"></script><script src="mods/theme_switcher.js?v=20261219r"></script>  <script src="mods/native_calendar.js?v=20261219r"></script>
+  <script src="core/version.js?v=20261219s"></script>
+  <script src="core/stability.js?v=20261219s"></script>
+  <script src="core/hd_core.js?v=20261219s"></script>
+  <script src="core/template_dom.js?v=20261219s"></script>
+  <script src="core/engine.js?v=20261219s"></script>
+  <script src="core/hd_bridge.js?v=20261219s"></script>
+  <script src="core/features.js?v=20261219s"></script>
+  <script src="core/cart.js?v=20261219s"></script>
+  <script src="core/responsive.js?v=20261219s"></script>
+  <script src="core/perf_guard.js?v=20261219s"></script>
+  <script src="core/mobile_ui.js?v=20261219s"></script>
+  <script src="core/security.js?v=20261219s"></script>
+  <script src="core/privacy_rules.js?v=20261219s"></script>
+  <script src="core/input_limits.js?v=20261219s"></script>
+  <script src="core/compact_editor.js?v=20261219s"></script>
+  <script src="mods/cloud.js?v=20261219s"></script>
+  <script src="mods/guests.js?v=20261219s"></script>
+  <script src="mods/introfx.js?v=20261219s"></script>
+  <script src="mods/weather_seasons.js?v=20261219s"></script>
+  <script src="mods/runaway_no.js?v=20261219s"></script>
+  <script src="mods/locationfx.js?v=20261219s"></script>
+  <script src="mods/audiofx.js?v=20261219s"></script>
+  <script src="mods/rsvp_sync.js?v=20261219s"></script>
+  <script src="core/celebration_engine.js?v=20261219s"></script>
+  <script src="mods/fanfare.js?v=20261219s"></script>
+  <script src="mods/fireworks.js?v=20261219s"></script>
+  <script src="mods/ribbons.js?v=20261219s"></script>
+  <script src="mods/fireworks_click.js?v=20261219s"></script>
+  <script src="mods/wishlist.js?v=20261219s"></script>
+  <script src="mods/organizer_dash.js?v=20261219s"></script>
+  <script src="mods/navigation_ux.js?v=20261219s"></script>
+  <script src="mods/birthday_bonus.js?v=20261219s"></script>
+  <script src="mods/wall_and_extras.js?v=20261219s"></script>
+  <script src="mods/device_lock.js?v=20261219s"></script>
+  <script src="mods/drafts_autosave.js?v=20261219s"></script>
+  <script src="mods/custom_bg.js?v=20261219s"></script>
+  <script src="mods/vip_fonts.js?v=20261219s"></script>
+  <script src="mods/emoji_text.js?v=20261219s"></script>
+  <script src="mods/mode_poll.js?v=20261219s"></script>
+  <script src="mods/share_center.js?v=20261219s"></script>
+  <script src="mods/auth_oauth.js?v=20261219s"></script>
+  <script src="core/start_preview.js?v=20261219s"></script>
+  <script src="mods/wax_seal_3d.js?v=20261219s"></script>
+  <script src="mods/travel_picker.js?v=20261219s"></script>
+  <script src="mods/intro_curtains.js?v=20261219s"></script>
+  <script src="mods/intro_giftbox.js?v=20261219s"></script>
+  <script src="mods/intro_blinds.js?v=20261219s"></script>
+  <script src="mods/qr_pass.js?v=20261219s"></script>
+  <script src="core/native_bridge.js?v=20261219s"></script>
+  <script src="mods/party_roles.js?v=20261219s"></script>
+  <script src="mods/combo_discount.js?v=20261219s"></script>
+  <script src="core/feature_flags.js?v=20261219s"></script>
+<script src="core/perf_manager.js?v=20261219s"></script>
+<script src="mods/brand_assets.js?v=20261219s"></script><script src="mods/theme_switcher.js?v=20261219s"></script>  <script src="mods/native_calendar.js?v=20261219s"></script>
+  <script src="mods/event_lifecycle.js?v=20261219s"></script>
+  <script src="mods/party_album.js?v=20261219s"></script>
+  <script src="mods/album_comments.js?v=20261219s"></script>
+  <script src="mods/native_selfie.js?v=20261219s"></script>
+  <script src="mods/shop.js?v=20261219s"></script>
+  <script src="mods/invitation_restore.js?v=20261219s"></script>
+  <script src="mods/ui_polish.js?v=20261219s"></script>
+  <script src="mods/profile_avatar.js?v=20261219s"></script>
+  <script src="mods/app_update.js?v=20261219s"></script>
+  <script src="core/release_ready.js?v=20261219s"></script>
 </body>
-
-
-
-<script src="mods/event_lifecycle.js?v=20261219r"></script> 
-<script src="mods/party_album.js?v=20261219r"></script>
-<script src="mods/album_comments.js?v=20261219r"></script> 
-<script src="mods/native_selfie.js?v=20261219r"></script> 
-<script src="mods/shop.js?v=20261219r"></script>
-<script src="mods/invitation_restore.js?v=20261219r"></script>
-<script src="mods/ui_polish.js?v=20261219r"></script>
-<script src="mods/profile_avatar.js?v=20261219r"></script>
-<script src="mods/app_update.js?v=20261219r"></script>
-  <script src="core/release_ready.js?v=20261219r"></script>
-</html> 
+</html>
