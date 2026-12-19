@@ -1,21 +1,15 @@
 {
-  "version": "0.0029",
-  "versionCode": 19,
+  "version": "0.0030",
+  "versionCode": 20,
   "publishedAt": "2026-12-19",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0029/happydays-0.0029.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0029",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0030/happydays-0.0030.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0030",
   "notes": {
-    "ru": "Версия 0.0029: подготовка к релизу в RuStore и Google Play — системная кнопка «Назад», офлайн-экран, нативный вид без выделения текста и полос прокрутки, отдельные сборки rustore и google.",
-    "fix": [
-      "Системная кнопка «Назад» теперь закрывает открытые окна и возвращает с экрана предпросмотра, а не выходит из приложения сразу."
-    ],
+    "ru": "Версия 0.0030: ускорение и стабильность — изображения и splash-экраны сжаты, APK уменьшился с 17,9 МБ до 5,7 МБ, тяжёлые таймеры переведены на события.",
     "changes": [
-      "В мобильном приложении отключены выделение текста, контекстные меню и стандартные полосы прокрутки.",
-      "Добавлены отдельные сборки rustore и google с каналом магазина и настроена подпись релиза через keystore.properties."
-    ],
-    "added": [
-      "Экран «Нет подключения к интернету» с кнопкой «Повторить».",
-      "Уважение системной настройки уменьшения анимации (prefers-reduced-motion)."
+      "Тяжёлые изображения переведены в WebP и уменьшены, неиспользуемые splash.png и logo.png удалены из веб-ресурсов; размер APK снижен примерно с 17,9 МБ до 5,7 МБ.",
+      "Нативные splash-экраны Android переведены в WebP без изменения внешнего вида; веб-ресурсы синхронизированы с iOS.",
+      "Таймеры mobile_ui, security, input_limits, responsive, album_comments и profile_avatar переведены на событийную модель и реже срабатывают в фоне."
     ]
   },
   "history": [
@@ -196,6 +190,17 @@
         "added": [
           "Экран «Нет подключения к интернету» с кнопкой «Повторить».",
           "Уважение системной настройки уменьшения анимации (prefers-reduced-motion)."
+        ]
+      }
+    },
+    {
+      "version": "0.0030",
+      "publishedAt": "2026-12-19",
+      "notes": {
+        "changes": [
+          "Тяжёлые изображения переведены в WebP и уменьшены, неиспользуемые splash.png и logo.png удалены из веб-ресурсов; размер APK снижен примерно с 17,9 МБ до 5,7 МБ.",
+          "Нативные splash-экраны Android переведены в WebP без изменения внешнего вида; веб-ресурсы синхронизированы с iOS.",
+          "Таймеры mobile_ui, security, input_limits, responsive, album_comments и profile_avatar переведены на событийную модель и реже срабатывают в фоне."
         ]
       }
     }
