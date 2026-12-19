@@ -1,13 +1,12 @@
 {
-  "version": "0.0045",
-  "versionCode": 35,
+  "version": "0.0046",
+  "versionCode": 36,
   "publishedAt": "2026-12-20",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0045/happydays-0.0045.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0045",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0046/happydays-0.0046.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0046",
   "notes": {
     "fix": [
-      "Устранён белый фон при запуске приложения: splash-экран теперь оформлен в тёмной фирменной гамме с логотипом HappyDays.",
-      "Повышена чёткость логотипа на крупных иконках и splash-экранах."
+      "Логотип, иконки приложения, splash-экраны и уведомления пересобраны из исходника 4K — устранена размытость."
     ]
   },
   "history": [
@@ -392,6 +391,15 @@
         "fix": [
           "Устранён белый фон при запуске приложения: splash-экран теперь оформлен в тёмной фирменной гамме с логотипом HappyDays.",
           "Повышена чёткость логотипа на крупных иконках и splash-экранах."
+        ]
+      }
+    },
+    {
+      "version": "0.0046",
+      "publishedAt": "2026-12-20",
+      "notes": {
+        "fix": [
+          "Логотип, иконки приложения, splash-экраны и уведомления пересобраны из исходника 4K — устранена размытость."
         ]
       }
     }
