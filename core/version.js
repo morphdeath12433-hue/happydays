@@ -1,2 +1,2 @@
-window.HD_APP_VERSION = "0.0025";
+window.HD_APP_VERSION = "0.0026";
 window.HD_APP_BUILD_DATE = "2026-12-19";
