@@ -1,15 +1,15 @@
 {
-  "version": "0.0030",
-  "versionCode": 20,
+  "version": "0.0031",
+  "versionCode": 21,
   "publishedAt": "2026-12-19",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0030/happydays-0.0030.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0030",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0031/happydays-0.0031.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0031",
   "notes": {
-    "ru": "Версия 0.0030: ускорение и стабильность — изображения и splash-экраны сжаты, APK уменьшился с 17,9 МБ до 5,7 МБ, тяжёлые таймеры переведены на события.",
+    "ru": "Версия 0.0031: дальнейшая оптимизация — тяжёлые таймеры переведены на события, на Android отключён затратный backdrop-filter, а мини-анимации останавливаются вне экрана.",
     "changes": [
-      "Тяжёлые изображения переведены в WebP и уменьшены, неиспользуемые splash.png и logo.png удалены из веб-ресурсов; размер APK снижен примерно с 17,9 МБ до 5,7 МБ.",
-      "Нативные splash-экраны Android переведены в WebP без изменения внешнего вида; веб-ресурсы синхронизированы с iOS.",
-      "Таймеры mobile_ui, security, input_limits, responsive, album_comments и profile_avatar переведены на событийную модель и реже срабатывают в фоне."
+      "Таймеры cart, locationfx, audiofx, party_roles и rsvp_sync переведены на события и редкие fallback-проверки вместо постоянных опросов 250–400 мс.",
+      "На Android отключён backdrop-filter у карточек, таймеров и модальных окон — полупрозрачные фоны сохранены, размытие убрано для плавности; на iOS размытие сохранено.",
+      "Мини-анимация стирания в предпросмотре и праздничные фейерверки остановлены, когда экран неактивен или приложение свёрнуто."
     ]
   },
   "history": [
@@ -201,6 +201,17 @@
           "Тяжёлые изображения переведены в WebP и уменьшены, неиспользуемые splash.png и logo.png удалены из веб-ресурсов; размер APK снижен примерно с 17,9 МБ до 5,7 МБ.",
           "Нативные splash-экраны Android переведены в WebP без изменения внешнего вида; веб-ресурсы синхронизированы с iOS.",
           "Таймеры mobile_ui, security, input_limits, responsive, album_comments и profile_avatar переведены на событийную модель и реже срабатывают в фоне."
+        ]
+      }
+    },
+    {
+      "version": "0.0031",
+      "publishedAt": "2026-12-19",
+      "notes": {
+        "changes": [
+          "Таймеры cart, locationfx, audiofx, party_roles и rsvp_sync переведены на события и редкие fallback-проверки вместо постоянных опросов 250–400 мс.",
+          "На Android отключён backdrop-filter у карточек, таймеров и модальных окон — полупрозрачные фоны сохранены, размытие убрано для плавности; на iOS размытие сохранено.",
+          "Мини-анимация стирания в предпросмотре и праздничные фейерверки остановлены, когда экран неактивен или приложение свёрнуто."
         ]
       }
     }
