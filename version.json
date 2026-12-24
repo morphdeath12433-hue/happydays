@@ -1,16 +1,16 @@
 {
-  "version": "0.0092",
-  "versionCode": 82,
+  "version": "0.0093",
+  "versionCode": 83,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0092/happydays-0.0092.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0092",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0093/happydays-0.0093.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0093",
   "notes": {
     "fix": [
-      "Веб-версия на десктопе приведена к мобильному виду: шапка собрана в пределах 760px по центру, логотип 40px, мини-профиль компактнее (до 196px), заголовок вкладки 18px, боковые стрелки скрыты."
+      "Мини-профиль в веб-версии и приложении растянут до переключателя темы на всю ширину колонки.",
+      "Логотип увеличен до 48px и больше не выглядит меньше мини-профиля.",
+      "Исправлена кривая обводка бейджа VIP 0: возвращены нормальные отступы и размер шрифта."
     ],
-    "changes": [
-      "Из текстов сайта и приложений убраны ИИ-маркеры: длинные тире, кавычки-ёлочки, многоточия, стрелки и маркеры списков заменены на обычные дефисы, прямые кавычки, три точки и ASCII-стрелки. Кнопка отправки на стене гостей получила SVG-стрелку."
-    ],
+    "changes": [],
     "added": []
   },
   "history": [
