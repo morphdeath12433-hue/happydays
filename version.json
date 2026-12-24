@@ -1,13 +1,13 @@
 {
-  "version": "0.0087",
-  "versionCode": 77,
+  "version": "0.0088",
+  "versionCode": 78,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0087/happydays-0.0087.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0087",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0088/happydays-0.0088.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0088",
   "notes": {
     "fix": [],
     "changes": [
-      "Шапка стала компактнее: мини-профиль растянут и поднят ближе к логотипу, переключатель темы выровнен с ним справа и не пересекается с профилем. Добавлена система VIP-уровней 0–10 по сумме пополнений (400, 800, 1400, 2500, 4800, 6000, 7000, 8000, 9000, 10000 искр); VIP 0 отображается серым."
+      "Логотип и мини-профиль теперь на одной строке: логотип опущен на уровень мини-профиля, между ними сохранён зазор. Переключатель темы остаётся справа на той же линии; шапка стала ещё компактнее."
     ],
     "added": []
   },
