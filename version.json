@@ -1,14 +1,16 @@
 {
-  "version": "0.0090",
-  "versionCode": 80,
+  "version": "0.0091",
+  "versionCode": 81,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0090/happydays-0.0090.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0090",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0091/happydays-0.0091.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0091",
   "notes": {
     "fix": [
-      "Исправлено расположение шапки: название вкладки теперь над логотипом и мини-профилем, логотип снова на одной линии с мини-профилем. Контент мини-профиля отцентрирован. Описания вкладок снова в закруглённых градиентных блоках с обычным шрифтом без курсива."
+      "Мини-профиль в шапке прижат ближе к логотипу и отодвинут от переключателя тем, название вкладки над шапкой стало крупнее (16px). Внутри мини-профиля аватар прижат к левому краю, баланс — по центру, VIP — к правому краю."
     ],
-    "changes": [],
+    "changes": [
+      "Нажатие на VIP открывает модалку «VIP привилегии» с отдельной страницей на каждый уровень VIP 0–10. Страницы листаются свайпом в бок; на крайних уровнях (VIP 0 и VIP 10) дальше свайпнуть нельзя — только вернуться к предыдущим."
+    ],
     "added": []
   },
   "history": [
