@@ -1,12 +1,12 @@
 {
-  "version": "0.0080",
-  "versionCode": 70,
+  "version": "0.0081",
+  "versionCode": 71,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0080/happydays-0.0080.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0080",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0081/happydays-0.0081.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0081",
   "notes": {
     "fix": [
-      "Исправлен пустой экран по гостевой ссылке: защита от старого интерфейса больше не скрывает гостевую страницу и не оставляет inline-скрытие контейнера."
+      "Исправлен белый экран по гостевой ссылке: убран скрывающий обёртку #screenEditor стиль из шаблона, а гостевые ссылки с ?id= теперь изолируются от интерфейса приложения ещё до первой отрисовки — без мелькания старой шапки."
     ],
     "changes": [],
     "added": []
@@ -905,6 +905,17 @@
       "notes": {
         "fix": [
           "Исправлен белый экран при запуске после 0.0078: убрана остановка и принудительная перезагрузка начальной страницы в MainActivity. Сброс кэша WebView при обновлении и защита от старого интерфейса сохранены."
+        ],
+        "changes": [],
+        "added": []
+      }
+    },
+    {
+      "version": "0.0080",
+      "publishedAt": "2026-12-24",
+      "notes": {
+        "fix": [
+          "Исправлен пустой экран по гостевой ссылке: защита от старого интерфейса больше не скрывает гостевую страницу и не оставляет inline-скрытие контейнера."
         ],
         "changes": [],
         "added": []
