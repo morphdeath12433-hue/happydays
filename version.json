@@ -1,13 +1,13 @@
 {
-  "version": "0.0085",
-  "versionCode": 75,
+  "version": "0.0086",
+  "versionCode": 76,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0085/happydays-0.0085.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0085",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0086/happydays-0.0086.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0086",
   "notes": {
     "fix": [],
     "changes": [
-      "Шапка теперь меняет оформление под тему: в светлой теме светлый фон и логотип #9C6B16, в тёмной — прежний вид. Кнопка выхода убрана из мини-профиля. Переключатель темы без рамки, солнце и месяц окрашены под свои темы."
+      "Шапка: логотип 34px, на вкладках вместо логотипа показывается название вкладки. Мини-профиль: аватар 36×36 с золотой рамкой и уменьшенной короной, баланс с сокращением (10к, 10.1к), VIP-бейдж, имя и текст «Премиум» убраны, кнопка «Купить искры» убрана, нажатие на баланс открывает пополнение."
     ],
     "added": []
   },
