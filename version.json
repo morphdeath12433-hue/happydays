@@ -1,14 +1,13 @@
 {
-  "version": "0.0093",
-  "versionCode": 83,
+  "version": "0.0094",
+  "versionCode": 84,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0093/happydays-0.0093.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0093",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0094/happydays-0.0094.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0094",
   "notes": {
     "fix": [
-      "Мини-профиль в веб-версии и приложении растянут до переключателя темы на всю ширину колонки.",
-      "Логотип увеличен до 48px и больше не выглядит меньше мини-профиля.",
-      "Исправлена кривая обводка бейджа VIP 0: возвращены нормальные отступы и размер шрифта."
+      "Шапка на десктопе растянута на всю ширину экрана с отступами 16px от краёв, как у логотипа.",
+      "Мини-профиль дотянут до переключателя темы с одинаковым зазором 8px с обеих сторон."
     ],
     "changes": [],
     "added": []
