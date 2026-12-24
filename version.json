@@ -1,13 +1,15 @@
 {
-  "version": "0.0074",
-  "versionCode": 64,
+  "version": "0.0075",
+  "versionCode": 65,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0074/happydays-0.0074.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0074",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0075/happydays-0.0075.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0075",
   "notes": {
-    "fix": [],
+    "fix": [
+      "Цвета статусов «Идут», «Ожидают» и «Отказались» в «Сводке организатора» приведены к общей палитре в светлой и тёмной темах."
+    ],
     "changes": [
-      "Профиль упрощён: оставлена одна кнопка «Мои праздники» — она перенесена наверх, над карточкой профиля."
+      "Все emoji в «Сводке организатора» заменены на SVG-иконки в стиле нижнего меню."
     ],
     "added": []
   },
@@ -838,6 +840,17 @@
         ],
         "changes": [
           "Прокрутка «Ближайших событий» и сводки организатора теперь боковая; плитки событий разбиты на страницы 2×2 с датами ДД.ММ.ГГГГ."
+        ],
+        "added": []
+      }
+    },
+    {
+      "version": "0.0074",
+      "publishedAt": "2026-12-24",
+      "notes": {
+        "fix": [],
+        "changes": [
+          "Профиль упрощён: оставлена одна кнопка «Мои праздники» — она перенесена наверх, над карточкой профиля."
         ],
         "added": []
       }
