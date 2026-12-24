@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>HappyDays</title>
+  <script>
+    (function(){try{if(new URLSearchParams(window.location.search).get("id")){document.documentElement.classList.add("guest-link");}}catch(e){}})();
+  </script>
+  <style id="hdGuestIsolationCss">
+    html.guest-link #appRoot > header,html.guest-link header,html.guest-link .screen-tabs,html.guest-link #hdTView,html.guest-link #hdTNav,html.guest-link #hdBottomNav,html.guest-link #hdThemePill,html.guest-link #authGate{display:none!important}
+    html.guest-link body{padding-bottom:0!important}
+    html.guest-link #screenEditor{display:block!important;visibility:visible!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;max-width:none!important}
+    html.guest-link #screenEditor > *:not(#screenPhone){display:none!important}
+    html.guest-link #screenPhone{display:block!important;visibility:visible!important}
+    html.guest-link #screenPhone #previewTopBar,html.guest-link #screenPhone .edge-arrow,html.guest-link #screenPhone #backArrowBtn{display:none!important}
+    html.guest-link #appRoot > .container{display:block!important;visibility:visible!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;pointer-events:auto!important;margin:0!important;padding:0!important}
+  </style>
   <link rel="stylesheet" href="css/styles.css?v=20261225q" />
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/icon.png">
