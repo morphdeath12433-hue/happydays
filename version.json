@@ -1,14 +1,16 @@
 {
-  "version": "0.0082",
-  "versionCode": 72,
+  "version": "0.0083",
+  "versionCode": 73,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0082/happydays-0.0082.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0082",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0083/happydays-0.0083.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0083",
   "notes": {
     "fix": [
-      "«Своё фото на фон» и «Анимированный фон» теперь взаимоисключающие: включение одного автоматически отключает другой, в том числе в мастере создания."
+      "Ускорена загрузка гостевой ссылки: скрипты загружаются параллельно, фоновое видео и музыка не блокируют открытие приглашения, погода на телефоне использует меньше частиц."
     ],
-    "changes": [],
+    "changes": [
+      "Гостевая страница быстрее открывается и плавнее прокручивается: тяжёлые медиа подключаются после загрузки, лишние загрузки аудио и видео убраны."
+    ],
     "added": []
   },
   "history": [
