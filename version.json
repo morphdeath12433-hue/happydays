@@ -1,15 +1,13 @@
 {
-  "version": "0.0075",
-  "versionCode": 65,
+  "version": "0.0076",
+  "versionCode": 66,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0075/happydays-0.0075.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0075",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0076/happydays-0.0076.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0076",
   "notes": {
-    "fix": [
-      "Цвета статусов «Идут», «Ожидают» и «Отказались» в «Сводке организатора» приведены к общей палитре в светлой и тёмной темах."
-    ],
+    "fix": [],
     "changes": [
-      "Все emoji в «Сводке организатора» заменены на SVG-иконки в стиле нижнего меню."
+      "В карточках модулей после цены теперь показывается категория, к которой относится модуль."
     ],
     "added": []
   },
@@ -851,6 +849,19 @@
         "fix": [],
         "changes": [
           "Профиль упрощён: оставлена одна кнопка «Мои праздники» — она перенесена наверх, над карточкой профиля."
+        ],
+        "added": []
+      }
+    },
+    {
+      "version": "0.0075",
+      "publishedAt": "2026-12-24",
+      "notes": {
+        "fix": [
+          "Цвета статусов «Идут», «Ожидают» и «Отказались» в «Сводке организатора» приведены к общей палитре в светлой и тёмной темах."
+        ],
+        "changes": [
+          "Все emoji в «Сводке организатора» заменены на SVG-иконки в стиле нижнего меню."
         ],
         "added": []
       }
