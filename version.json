@@ -1,12 +1,12 @@
 {
-  "version": "0.0077",
-  "versionCode": 67,
+  "version": "0.0078",
+  "versionCode": 68,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0077/happydays-0.0077.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0077",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0078/happydays-0.0078.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0078",
   "notes": {
     "fix": [
-      "Устранено повторное появление старого скрытого интерфейса поверх нового: legacy-контейнер принудительно изолирован, а WebView автоматически сбрасывает кэш при обновлении версии."
+      "Повторное появление старого интерфейса после обновления устранено: WebView теперь принудительно перезагружает страницу без кэша при смене версии, а legacy-блоки редактора и именных гостей дополнительно скрыты в новом интерфейсе."
     ],
     "changes": [],
     "added": []
@@ -874,6 +874,17 @@
         "changes": [
           "В карточках модулей после цены теперь показывается категория, к которой относится модуль."
         ],
+        "added": []
+      }
+    },
+    {
+      "version": "0.0077",
+      "publishedAt": "2026-12-24",
+      "notes": {
+        "fix": [
+          "Устранено повторное появление старого скрытого интерфейса поверх нового: legacy-контейнер принудительно изолирован, а WebView автоматически сбрасывает кэш при обновлении версии."
+        ],
+        "changes": [],
         "added": []
       }
     }
