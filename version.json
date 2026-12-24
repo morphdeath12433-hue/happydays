@@ -1,14 +1,14 @@
 {
-  "version": "0.0089",
-  "versionCode": 79,
+  "version": "0.0090",
+  "versionCode": 80,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0089/happydays-0.0089.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0089",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0090/happydays-0.0090.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0090",
   "notes": {
-    "fix": [],
-    "changes": [
-      "Логотип снова показывается на всех вкладках, название активной вкладки вынесено над шапкой. Мини-профиль центрируется между логотипом и переключателем темы. Внутренние заголовки вкладок убраны — оставлены оформленные описания (например, на вкладке «Ответы» — «Кто идёт, кто не сможет и кто ещё думает.»)."
+    "fix": [
+      "Исправлено расположение шапки: название вкладки теперь над логотипом и мини-профилем, логотип снова на одной линии с мини-профилем. Контент мини-профиля отцентрирован. Описания вкладок снова в закруглённых градиентных блоках с обычным шрифтом без курсива."
     ],
+    "changes": [],
     "added": []
   },
   "history": [
