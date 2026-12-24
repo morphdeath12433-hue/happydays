@@ -1,14 +1,14 @@
 {
-  "version": "0.0076",
-  "versionCode": 66,
+  "version": "0.0077",
+  "versionCode": 67,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0076/happydays-0.0076.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0076",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0077/happydays-0.0077.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0077",
   "notes": {
-    "fix": [],
-    "changes": [
-      "В карточках модулей после цены теперь показывается категория, к которой относится модуль."
+    "fix": [
+      "Устранено повторное появление старого скрытого интерфейса поверх нового: legacy-контейнер принудительно изолирован, а WebView автоматически сбрасывает кэш при обновлении версии."
     ],
+    "changes": [],
     "added": []
   },
   "history": [
@@ -862,6 +862,17 @@
         ],
         "changes": [
           "Все emoji в «Сводке организатора» заменены на SVG-иконки в стиле нижнего меню."
+        ],
+        "added": []
+      }
+    },
+    {
+      "version": "0.0076",
+      "publishedAt": "2026-12-24",
+      "notes": {
+        "fix": [],
+        "changes": [
+          "В карточках модулей после цены теперь показывается категория, к которой относится модуль."
         ],
         "added": []
       }
