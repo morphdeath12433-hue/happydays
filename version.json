@@ -1,13 +1,13 @@
 {
-  "version": "0.0084",
-  "versionCode": 74,
+  "version": "0.0085",
+  "versionCode": 75,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0084/happydays-0.0084.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0084",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0085/happydays-0.0085.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0085",
   "notes": {
     "fix": [],
     "changes": [
-      "В мастере создания появился финальный шаг «Итог и оплата»: минималистичный список выбранных платных услуг с ценами и кнопка «Оплатить» с общей суммой."
+      "Шапка теперь меняет оформление под тему: в светлой теме светлый фон и логотип #9C6B16, в тёмной — прежний вид. Кнопка выхода убрана из мини-профиля. Переключатель темы без рамки, солнце и месяц окрашены под свои темы."
     ],
     "added": []
   },
