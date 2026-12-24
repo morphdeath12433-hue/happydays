@@ -1,15 +1,13 @@
 {
-  "version": "0.0083",
-  "versionCode": 73,
+  "version": "0.0084",
+  "versionCode": 74,
   "publishedAt": "2026-12-24",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0083/happydays-0.0083.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0083",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0084/happydays-0.0084.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0084",
   "notes": {
-    "fix": [
-      "Ускорена загрузка гостевой ссылки: скрипты загружаются параллельно, фоновое видео и музыка не блокируют открытие приглашения, погода на телефоне использует меньше частиц."
-    ],
+    "fix": [],
     "changes": [
-      "Гостевая страница быстрее открывается и плавнее прокручивается: тяжёлые медиа подключаются после загрузки, лишние загрузки аудио и видео убраны."
+      "В мастере создания появился финальный шаг «Итог и оплата»: минималистичный список выбранных платных услуг с ценами и кнопка «Оплатить» с общей суммой."
     ],
     "added": []
   },
