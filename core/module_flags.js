@@ -19,7 +19,7 @@
     timer: true,
     dress_code: true,
     custom_bg: true,
-    anim_bg: false,
+    anim_bg: true,
     custom_audio: true,
     voice_rec: true,
     show_yes: true,

@@ -164,5 +164,4 @@ html.hd-dark-pre .hd-auth-brand,html.hd-dark .hd-auth-brand,body.hd-dark .hd-aut
 html.hd-dark-pre .hd-auth-sub,html.hd-dark .hd-auth-sub,body.hd-dark .hd-auth-sub{color:#94a3b8 !important;}
 html.hd-dark-pre .hd-auth-legal,html.hd-dark .hd-auth-legal,body.hd-dark .hd-auth-legal{color:#94a3b8 !important;}
 html.hd-dark-pre .hd-auth-btn,html.hd-dark .hd-auth-btn,body.hd-dark .hd-auth-btn{background:#1e293b;border-color:#334155;color:#f1f5f9;}
-body.hd-t-main:not(.guest-fullscreen-mode) #screenDashboard,
 body.hd-t-main:not(.guest-fullscreen-mode) #screenPool{display:none !important;visibility:hidden !important;}

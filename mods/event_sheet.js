@@ -305,6 +305,13 @@ function openEventSheet(slug,opts){
   }
   return true;
 }
+function openFullSummary(slug){
+  if(!slug)return false;
+  window.activeDashboardEventId=slug;
+  try{if(typeof window.hdTestGo==="function"){window.hdTestGo("dashboard");return true;}}catch(e){}
+  try{if(typeof window.openOrganizerDashboard==="function"){window.openOrganizerDashboard();return true;}}catch(e){}
+  return false;
+}
 function closeSheet(){
   if(!el)return;
   el.classList.remove("open");
@@ -377,9 +384,17 @@ function onUp(){
   sheet.classList.remove("dragging");
   var vh=window.innerHeight||800;
   var h=sheet.getBoundingClientRect().height;
+  var upDelta=h-startH;
   sheet.style.height="";
   if(h<vh*0.36){closeSheet();}
-  else if(h>vh*0.7){sheet.classList.add("full");mode="full";}
+  else if(h>vh*0.68||(dragMoved&&upDelta>70)){
+    var slug=currentSlug,invited=currentInvited,opts=currentOpts||{},ev=null;
+    if(invited){ev=findBySlug(receivedEvents(),slug)||findBySlug(ownEvents(),slug);}
+    else{ev=findBySlug(ownEvents(),slug);}
+    closeSheet();
+    if(invited){openInvite(ev||{slug:slug,guest:opts.guest||"",code:opts.code||""});}
+    else{openFullSummary(slug);}
+  }
   else{sheet.classList.remove("full");mode="half";}
 }
 function stopClick(e){
