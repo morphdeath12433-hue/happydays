@@ -1,12 +1,16 @@
 window.HD_ACTIVE_MODS=window.HD_ACTIVE_MODS||{};
-window.HD_ACTIVE_MODS.profile_hub=!0;
 (function(){
 "use strict";
 if(window.__hdProfileHubLoaded)return;
 window.__hdProfileHubLoaded=!0;
+var ENABLED=window.HD_ACTIVE_MODS.profile_hub!==false;
+if(ENABLED)window.HD_ACTIVE_MODS.profile_hub=!0;
 var CSS_ID="hdProfileHubCss";
 var MODAL_ID="hdGuestInvitesModal";
 var started=false,scheduled=false,mo=null,modalOpen=false;
+var textRestore=new Map();
+var emojiRestore=[];
+var rowRestore=[];
 var PATHS={
   calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
@@ -58,6 +62,7 @@ function enhanceProfile(){
   if(!poolBtn)return;
   var row=poolBtn.parentNode;
   if(!row||row.getAttribute("data-hd-prof-actions")==="1")return;
+  var rec={row:row,cls:row.className,btnHtml:poolBtn.innerHTML,second:null};
   row.className="hd-prof-choice";
   row.setAttribute("data-hd-prof-actions","1");
   poolBtn.innerHTML=icon("calendar",18)+"<span>Я организую</span>";
@@ -67,6 +72,8 @@ function enhanceProfile(){
   second.setAttribute("data-t","hd-guest-invites");
   second.innerHTML=icon("mail",18)+"<span>Меня пригласили</span>";
   row.appendChild(second);
+  rec.second=second;
+  rowRestore.push(rec);
 }
 function replaceText(txt){
   if(!txt)return txt;
@@ -83,16 +90,19 @@ function transformPoolNode(node){
   var tag=p.nodeName;
   if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT"||tag==="OPTION")return;
   if(p.closest&&p.closest("svg,[data-hd-ph-ico]"))return;
-  var txt=node.nodeValue;
-  if(!txt)return;
-  txt=replaceText(txt);
+  var raw=node.nodeValue;
+  if(!raw)return;
+  var txt=replaceText(raw);
   var parts=txt.split(/(📋|✅|❌|✏️|✏|🔗|👤|✨)/);
-  var hasEmoji=parts.length>1;
-  if(!hasEmoji){
-    if(txt!==node.nodeValue)node.nodeValue=txt;
+  if(parts.length===1){
+    if(txt!==raw){
+      textRestore.set(node,{orig:raw,cur:txt});
+      node.nodeValue=txt;
+    }
     return;
   }
   var frag=document.createDocumentFragment();
+  var nodes=[];
   for(var i=0;i<parts.length;i++){
     var part=parts[i];
     if(!part)continue;
@@ -103,11 +113,15 @@ function transformPoolNode(node){
       span.setAttribute("data-hd-ph-ico","1");
       span.innerHTML=icon(key,13);
       frag.appendChild(span);
+      nodes.push(span);
     }else{
-      frag.appendChild(document.createTextNode(part));
+      var tn=document.createTextNode(part);
+      frag.appendChild(tn);
+      nodes.push(tn);
     }
   }
   p.replaceChild(frag,node);
+  emojiRestore.push({parent:p,nodes:nodes,orig:raw});
 }
 function scanSubtree(root){
   if(!root)return;
@@ -122,6 +136,40 @@ function enhancePool(){
   if(pool)scanSubtree(pool);
   var tab=document.getElementById("tabBtn0");
   if(tab)scanSubtree(tab);
+}
+function restorePool(){
+  if(mo){mo.disconnect();}
+  for(var i=emojiRestore.length-1;i>=0;i--){
+    var rec=emojiRestore[i];
+    if(!rec||!rec.parent||!rec.nodes||!rec.nodes.length)continue;
+    var ok=true;
+    for(var j=0;j<rec.nodes.length;j++){
+      if(rec.nodes[j].parentNode!==rec.parent){ok=false;break;}
+    }
+    if(!ok)continue;
+    rec.parent.insertBefore(document.createTextNode(rec.orig),rec.nodes[0]);
+    for(var k=0;k<rec.nodes.length;k++){
+      if(rec.nodes[k].parentNode===rec.parent)rec.parent.removeChild(rec.nodes[k]);
+    }
+  }
+  emojiRestore.length=0;
+  textRestore.forEach(function(rec,node){
+    if(node&&node.parentNode&&node.nodeValue===rec.cur)node.nodeValue=rec.orig;
+  });
+  textRestore.clear();
+}
+function restoreProfile(){
+  for(var i=rowRestore.length-1;i>=0;i--){
+    var rec=rowRestore[i];
+    if(!rec||!rec.row||!rec.row.parentNode)continue;
+    var second=rec.second||rec.row.querySelector('[data-t="hd-guest-invites"]');
+    if(second&&second.parentNode)second.parentNode.removeChild(second);
+    var first=rec.row.querySelector('[data-t="open-pool"]');
+    if(first)first.innerHTML=rec.btnHtml;
+    rec.row.className=rec.cls;
+    rec.row.removeAttribute("data-hd-prof-actions");
+  }
+  rowRestore.length=0;
 }
 function ensureModal(){
   if(document.getElementById(MODAL_ID))return;
@@ -182,6 +230,10 @@ function onKey(e){
 function start(){
   if(started)return;
   started=true;
+  window.HD_ACTIVE_MODS.profile_hub=!0;
+  textRestore.clear();
+  emojiRestore.length=0;
+  rowRestore.length=0;
   injectCss();
   document.addEventListener("click",onClick,true);
   document.addEventListener("keydown",onKey);
@@ -193,6 +245,7 @@ function start(){
 }
 function stop(){
   started=false;
+  scheduled=false;
   if(mo){mo.disconnect();mo=null;}
   document.removeEventListener("click",onClick,true);
   document.removeEventListener("keydown",onKey);
@@ -201,21 +254,16 @@ function stop(){
   if(m&&m.parentNode)m.parentNode.removeChild(m);
   var css=document.getElementById(CSS_ID);
   if(css&&css.parentNode)css.parentNode.removeChild(css);
-  var rows=document.querySelectorAll("[data-hd-prof-actions]");
-  for(var i=0;i<rows.length;i++){
-    rows[i].className="hd-t-row";
-    rows[i].removeAttribute("data-hd-prof-actions");
-    var second=rows[i].querySelector('[data-t="hd-guest-invites"]');
-    if(second&&second.parentNode)second.parentNode.removeChild(second);
-    var first=rows[i].querySelector('[data-t="open-pool"]');
-    if(first)first.innerHTML=icon("calendar",18)+"<span>Мои праздники</span>";
-  }
+  restoreProfile();
+  restorePool();
 }
 window.hdProfileHub={refresh:schedule,openInvited:openModal};
 if(window.HD&&typeof HD.registerModule==="function"){
-  HD.registerModule("profile_hub",{enabled:true,init:start,dispose:stop});
+  HD.registerModule("profile_hub",{enabled:ENABLED,init:start,dispose:stop});
 }else{
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
-  else start();
+  if(ENABLED){
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
+    else start();
+  }
 }
 })();

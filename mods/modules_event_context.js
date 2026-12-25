@@ -1,9 +1,10 @@
 window.HD_ACTIVE_MODS=window.HD_ACTIVE_MODS||{};
-window.HD_ACTIVE_MODS.modules_event_context=!0;
 (function(){
 "use strict";
 if(window.__hdModulesEventContextLoaded)return;
 window.__hdModulesEventContextLoaded=!0;
+var ENABLED=window.HD_ACTIVE_MODS.modules_event_context!==false;
+if(ENABLED)window.HD_ACTIVE_MODS.modules_event_context=!0;
 var CSS_ID="hdModulesCtxCss";
 var started=false,scheduled=false,mo=null;
 var PATHS={
@@ -124,9 +125,11 @@ function stop(){
 }
 window.hdModulesEventContext={refresh:schedule};
 if(window.HD&&typeof HD.registerModule==="function"){
-  HD.registerModule("modules_event_context",{enabled:true,init:start,dispose:stop});
+  HD.registerModule("modules_event_context",{enabled:ENABLED,init:start,dispose:stop});
 }else{
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
-  else start();
+  if(ENABLED){
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
+    else start();
+  }
 }
 })();
