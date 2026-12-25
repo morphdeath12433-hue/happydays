@@ -140,3 +140,6 @@ body #screenEditor .toggle-row input[type="checkbox"] { margin: 0 0 0 auto !impo
 
 .hd-pool-card{border:1px solid #cbd5e1;background:#f8fafc;color:#111827;}
 .hd-pool-empty{text-align:center;padding:18px;color:#6b7280;font-size:13px;}
+
+html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
