@@ -5,6 +5,7 @@
   var store = {};
   var defaults = {
     profile_hub: true,
+    event_sheet: true,
     modules_event_context: true,
     fireworks: true,
     ribbons: true,

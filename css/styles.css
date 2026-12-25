@@ -143,3 +143,26 @@ body #screenEditor .toggle-row input[type="checkbox"] { margin: 0 0 0 auto !impo
 
 html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* HappyDays auth gate (new shell design) */
+#authGate.hd-auth-gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 0%,#eef2ff 0,#f3f4f6 45%,#e7e5ff 100%);}
+.hd-auth-card{width:100%;max-width:370px;background:#fff;border:1px solid #e5e7eb;border-radius:24px;padding:26px 22px 20px;box-shadow:0 22px 50px rgba(15,23,42,.12);display:flex;flex-direction:column;gap:10px;text-align:center;box-sizing:border-box;}
+.hd-auth-brand{display:flex;align-items:center;justify-content:center;gap:8px;font-size:24px;font-weight:900;color:#111827;letter-spacing:-.3px;}
+.hd-auth-mark{display:inline-flex;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#c026d3);color:#fff;align-items:center;justify-content:center;font-size:17px;}
+.hd-auth-sub{font-size:12.5px;line-height:1.45;color:#6b7280;margin-bottom:4px;}
+.hd-auth-buttons{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:4px;}
+.hd-auth-buttons .oauth-stack{margin:0 !important;max-width:none !important;}
+.hd-auth-btn{width:100%;height:46px;border-radius:12px;border:1px solid #d1d5db;background:#f8fafc;color:#111827;font:800 14px Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;}
+.hd-auth-vk{background:#0077ff;border-color:#0077ff;color:#fff;}
+.hd-auth-ya{background:#fc3f1d;border-color:#fc3f1d;color:#fff;}
+.hd-auth-google{background:#fff;border-color:#d1d5db;color:#1f2937;}
+.hd-auth-apple{background:#000;border-color:#000;color:#fff;}
+.hd-auth-legal{font-size:10.5px;line-height:1.4;color:#6b7280;text-align:center;}
+.hd-auth-legal a{color:#4f46e5;text-decoration:none;}
+html.hd-dark-pre .hd-auth-card,html.hd-dark .hd-auth-card,body.hd-dark .hd-auth-card{background:#111827 !important;border-color:#1f2937 !important;color:#f1f5f9 !important;box-shadow:0 22px 50px rgba(0,0,0,.45) !important;}
+html.hd-dark-pre .hd-auth-brand,html.hd-dark .hd-auth-brand,body.hd-dark .hd-auth-brand{color:#f8fafc !important;}
+html.hd-dark-pre .hd-auth-sub,html.hd-dark .hd-auth-sub,body.hd-dark .hd-auth-sub{color:#94a3b8 !important;}
+html.hd-dark-pre .hd-auth-legal,html.hd-dark .hd-auth-legal,body.hd-dark .hd-auth-legal{color:#94a3b8 !important;}
+html.hd-dark-pre .hd-auth-btn,html.hd-dark .hd-auth-btn,body.hd-dark .hd-auth-btn{background:#1e293b;border-color:#334155;color:#f1f5f9;}
+body.hd-t-main:not(.guest-fullscreen-mode) #screenDashboard,
+body.hd-t-main:not(.guest-fullscreen-mode) #screenPool{display:none !important;visibility:hidden !important;}
