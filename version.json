@@ -1,12 +1,12 @@
 {
-  "version": "0.0151",
-  "versionCode": 142,
+  "version": "0.0152",
+  "versionCode": 143,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0151/happydays-0.0151.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0151",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0152/happydays-0.0152.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0152",
   "notes": {
     "fix": [
-      "В мастере кнопки «Назад», «Далее» и «Просмотр» закреплены над нижней капсулой с первого кадра"
+      "Кнопки мастера «Назад», «Далее» и «Просмотр» теперь видны и закреплены прямо над нижней капсулой — убрано перекрытие градиентной подложкой"
     ],
     "changes": [
       "Исправление применяется в веб-версии, Android и iOS"

@@ -9,6 +9,7 @@ function injectCss(){
   var css=[
     "html:not(.guest-link) body.hd-t-main #hdTView{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}",
     "html:not(.guest-link) body.hd-t-main.hd-in-wizard #hdTView{padding-bottom:calc(142px + env(safe-area-inset-bottom,0px))!important}",
+    "html:not(.guest-link) body.hd-t-main.hd-in-wizard #hdTView#hdTView{transform:none!important;will-change:auto!important;transition:none!important}",
     "html:not(.guest-link) body.hd-t-main:not(.guest-fullscreen-mode)::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(88px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#0B0F19 0%,#0B0F19 55%,rgba(11,15,25,0.85) 78%,rgba(11,15,25,0) 100%);z-index:68;pointer-events:none}",
     "html:not(.guest-link) body.hd-t-main:not(.guest-fullscreen-mode):not(.hd-dark)::after{background:linear-gradient(to top,#F8FAFC 0%,#F8FAFC 55%,rgba(248,250,252,0.85) 78%,rgba(248,250,252,0) 100%)}",
     "html:not(.guest-link) body.hd-t-main.hd-in-wizard:not(.guest-fullscreen-mode)::after{height:calc(142px + env(safe-area-inset-bottom,0px))}",
