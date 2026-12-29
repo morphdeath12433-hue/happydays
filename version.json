@@ -1,16 +1,16 @@
 {
-  "version": "0.0153",
-  "versionCode": 144,
+  "version": "0.0154",
+  "versionCode": 145,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0153/happydays-0.0153.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0153",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0154/happydays-0.0154.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0154",
   "notes": {
     "fix": [
-      "Нижняя подложка под капсулой получила форму капсулы по центру экрана, цвета сохранены",
-      "Нижняя капсула теперь меняет цвет под тему: светлая в светлой теме, тёмная в тёмной"
+      "Нижняя подложка снова идёт полноширинным градиентом от самого низа экрана и растворяется в 0 у верхней точки капсулы",
+      "Градиент затемнения начинается с 60% высоты подложки; цвета сохранены"
     ],
     "changes": [
-      "Исправление применяется в веб-версии, Android и iOS"
+      "Капсула меняет цвет в зависимости от темы: светлая в светлой теме, тёмная в тёмной"
     ],
     "added": []
   },
