@@ -1,14 +1,14 @@
 {
-  "version": "0.0161",
-  "versionCode": 152,
+  "version": "0.0162",
+  "versionCode": 153,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0161/happydays-0.0161.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0161",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0162/happydays-0.0162.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0162",
   "notes": {
     "fix": [],
     "changes": [
-      "Анимация шапки на главной переработана по принципу референса: заголовок HappyDays плавно смещается влево при раскрытии ленты историй, мини-стопка скрывается, градиент шапки анимируется через transform",
-      "Убраны лишние срабатывания наблюдателя во время жестов раскрытия и сворачивания шапки"
+      "Увеличено натяжение шапки на главной: раскрытие и закрытие требуют большего усилия, добавлено сопротивление при вытягивании",
+      "Градиент 100% сверху → 30% снизу перенесён на саму поверхность шапки (включая главную); текст, профиль и переключатель темы не затронуты"
     ],
     "added": []
   },

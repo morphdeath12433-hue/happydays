@@ -111,9 +111,9 @@ function injectCss(){
     "html:not(.guest-link) body.hd-dark header.hd-sh{--hd-sh-bg:#0B0F19;--hd-sh-text:#F8FAFC;--hd-sh-muted:#94A3B8;--hd-sh-line:#232A3D;--hd-sh-soft:#1E293B;--hd-sh-fade:rgba(11,15,25,0);--hd-sh-ring-seen:rgba(255,255,255,0.2);background:#0B0F19!important;color:#F8FAFC!important}",
     "html:not(.guest-link) header.hd-sh::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(max(4px,env(safe-area-inset-top,0px)) + 44px);background:var(--hd-sh-bg);z-index:2;pointer-events:none}",
     "html:not(.guest-link) header.hd-sh::after{content:'';position:absolute;left:0;right:0;top:0;height:calc(max(4px,env(safe-area-inset-top,0px)) + 44px + 4px + 96px + 16px);background:linear-gradient(to bottom,var(--hd-sh-bg) 0%,var(--hd-sh-bg) 65%,var(--hd-sh-fade) 100%);z-index:0;pointer-events:none;transform-origin:top center;transform:scaleY(var(--hd-sh-scale,0.4146));will-change:transform;transition:transform .24s cubic-bezier(0.2,0.8,0.2,1)}",
-    "html:not(.guest-link) header.hd-sh[data-mode='internal']{background:linear-gradient(to bottom,#ffffff 0%,rgba(255,255,255,0.3) 100%)!important}",
-    "html:not(.guest-link) body.hd-dark header.hd-sh[data-mode='internal']{background:linear-gradient(to bottom,#0B0F19 0%,rgba(11,15,25,0.3) 100%)!important}",
-    "html:not(.guest-link) header.hd-sh[data-mode='internal']::before,html:not(.guest-link) header.hd-sh[data-mode='internal']::after{display:none!important}",
+    "html:not(.guest-link) header.hd-sh{background:linear-gradient(to bottom,#ffffff 0%,rgba(255,255,255,0.3) 100%)!important}",
+    "html:not(.guest-link) body.hd-dark header.hd-sh{background:linear-gradient(to bottom,#0B0F19 0%,rgba(11,15,25,0.3) 100%)!important}",
+    "html:not(.guest-link) header.hd-sh::before,html:not(.guest-link) header.hd-sh::after{display:none!important}",
     "header.hd-sh .screen-tabs,header.hd-sh .wallet,header.hd-sh #hdThemeToggleBtn,header.hd-sh #hdBrandTitle{display:none!important}",
     "header.hd-sh > .hd-sh-top{position:relative!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;max-width:760px!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0 auto!important;padding:0 calc(16px + env(safe-area-inset-right,0px)) 0 calc(16px + env(safe-area-inset-left,0px))!important;box-sizing:border-box!important;overflow:visible!important;flex:0 0 auto!important}",
     "header.hd-sh .hd-sh-left{display:flex!important;align-items:center!important;gap:0!important;min-width:0!important;flex:0 1 auto!important;overflow:hidden!important}",
@@ -1183,6 +1183,14 @@ function ensureObservingView(){
       try{t=Math.max(t,window.scrollY||0,document.documentElement.scrollTop||0);}catch(e){}
       return t;
     }
+    function openPullP(dy){
+      dy=Math.max(0,Number(dy)||0);
+      return Math.max(0,Math.min(1,dy/(150+dy*0.35)));
+    }
+    function closePullP(dy){
+      var up=Math.max(0,-(Number(dy)||0));
+      return Math.max(0,Math.min(1,1-up/(140+up*0.35)));
+    }
     function startPull(e,source){
       if(!isHomeTab()||!state.ready||!e.touches||e.touches.length!==1){activePull=null;return;}
       var t=e.touches[0];
@@ -1204,14 +1212,14 @@ function ensureObservingView(){
       if(d.mode==="expand"){
         if(d.startTop>0||topNow()>0){d.mode=null;return;}
         if(e.cancelable)e.preventDefault();
-        var p=Math.max(0,Math.min(1,dy/96));
+        var p=openPullP(dy);
         d.lastP=p;
         queueStoriesProgress(p);
         return;
       }
       if(d.mode==="collapse"){
         if(e.cancelable)e.preventDefault();
-        var pc=Math.max(0,Math.min(1,1+dy/80));
+        var pc=closePullP(dy);
         d.lastP=pc;
         queueStoriesProgress(pc);
         return;
@@ -1219,7 +1227,7 @@ function ensureObservingView(){
       if(!d.mode&&dy>0&&!state.open&&d.startTop<=0&&topNow()<=0){
         d.mode="expand";
         if(e.cancelable)e.preventDefault();
-        var pe=Math.max(0,Math.min(1,dy/96));
+        var pe=openPullP(dy);
         d.lastP=pe;
         queueStoriesProgress(pe);
         return;
@@ -1227,7 +1235,7 @@ function ensureObservingView(){
       if(!d.mode&&dy<0&&state.open&&topNow()<=0){
         d.mode="collapse";
         if(e.cancelable)e.preventDefault();
-        var pc2=Math.max(0,Math.min(1,1+dy/80));
+        var pc2=closePullP(dy);
         d.lastP=pc2;
         queueStoriesProgress(pc2);
       }
@@ -1250,7 +1258,7 @@ function ensureObservingView(){
       if(d.axis!=="y"||dy>=0)return;
       d.mode="collapse";
       if(e.cancelable)e.preventDefault();
-      var p=Math.max(0,Math.min(1,1+dy/80));
+      var p=closePullP(dy);
       d.lastP=p;
       queueStoriesProgress(p);
     }
@@ -1262,7 +1270,7 @@ function ensureObservingView(){
       var finalP=(typeof d.lastP==="number")?d.lastP:progress;
       if(progressRaf){try{cancelAnimationFrame(progressRaf);}catch(e){}progressRaf=0;}
       pendingProgress=null;
-      if(finalP>0.35){
+      if(finalP>0.42){
         state.open=true;
         setStoriesOpen(true);
         haptic("light");
@@ -1286,7 +1294,7 @@ function ensureObservingView(){
       if(!state.open||!header)return;
       if(activePull&&activePull.mode&&activePull.mode!=="scroll")return;
       var st=topNow();
-      var p=st<=0?1:Math.max(0,1-st/80);
+      var p=st<=0?1:Math.max(0,1-st/140);
       queueStoriesProgress(p);
     }
     view.addEventListener("scroll",onScroll,{passive:true});
