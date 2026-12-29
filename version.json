@@ -1,14 +1,15 @@
 {
-  "version": "0.0162",
-  "versionCode": 153,
+  "version": "0.0163",
+  "versionCode": 154,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0162/happydays-0.0162.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0162",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0163/happydays-0.0163.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0163",
   "notes": {
-    "fix": [],
+    "fix": [
+      "На главной возвращён прежний фон шапки; градиентная поверхность шапки осталась только на внутренних вкладках"
+    ],
     "changes": [
-      "Увеличено натяжение шапки на главной: раскрытие и закрытие требуют большего усилия, добавлено сопротивление при вытягивании",
-      "Градиент 100% сверху → 30% снизу перенесён на саму поверхность шапки (включая главную); текст, профиль и переключатель темы не затронуты"
+      "Натяжение раскрытия и закрытия шапки на главной сохранено"
     ],
     "added": []
   },
