@@ -224,7 +224,7 @@ function haptic(kind){
   try{
     if(typeof window.hdHaptic==="function"){window.hdHaptic(kind||"light");return;}
     if(window.AndroidNativeUi&&typeof window.AndroidNativeUi.haptic==="function"){window.AndroidNativeUi.haptic(kind||"light");return;}
-    if(navigator.vibrate){navigator.vibrate(kind==="medium"?25:10);}
+    if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)){navigator.vibrate(kind==="medium"?25:10);}
   }catch(e){}
 }
 function toast(msg){
