@@ -1,12 +1,12 @@
 {
-  "version": "0.0150",
-  "versionCode": 141,
+  "version": "0.0151",
+  "versionCode": 142,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0150/happydays-0.0150.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0150",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0151/happydays-0.0151.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0151",
   "notes": {
     "fix": [
-      "Нижняя капсула: одинаковая высота у всех кнопок и активного выделения, равные отступы от краёв и между кнопками"
+      "В мастере кнопки «Назад», «Далее» и «Просмотр» закреплены над нижней капсулой с первого кадра"
     ],
     "changes": [
       "Исправление применяется в веб-версии, Android и iOS"
