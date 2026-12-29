@@ -1,0 +1,17 @@
+{
+  "version": "0.0147",
+  "versionCode": 138,
+  "publishedAt": "2026-12-29",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0147/happydays-0.0147.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0147",
+  "notes": {
+    "fix": [
+      "Релизы теперь публикуются без исходного кода: теги релизов указывают на служебную ветку без файлов приложения"
+    ],
+    "changes": [
+      "Проверка обновлений на телефоне: обновление с 0.0146 до 0.0147"
+    ],
+    "added": []
+  },
+  "history": []
+}

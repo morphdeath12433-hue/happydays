@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>HappyDays</title>
+  <script>
+    (function(){try{if(new URLSearchParams(window.location.search).get("id")){document.documentElement.classList.add("guest-link");}}catch(e){}})();
+  </script>
+  <script>
+    (function(){try{if(!document.documentElement.classList.contains("guest-link")){document.documentElement.classList.add("hd-booting");setTimeout(function(){document.documentElement.classList.remove("hd-booting")},4000);}}catch(e){}})();
+  </script>
+  <style id="hdBootGuardCss">
+    html.hd-booting #appRoot > header,html.hd-booting #appRoot > .container,html.hd-booting #appRoot > .screen-tabs,html.hd-booting #appRoot > .modal-backdrop{visibility:hidden!important}
+  </style>
+  <style id="hdGuestIsolationCss">
+    html.guest-link #appRoot > header,html.guest-link header,html.guest-link .screen-tabs,html.guest-link #hdTView,html.guest-link #hdTNav,html.guest-link #hdBottomNav,html.guest-link #hdThemePill,html.guest-link #authGate{display:none!important}
+    html.guest-link body{padding-bottom:0!important}
+    html.guest-link #screenEditor{display:block!important;visibility:visible!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;max-width:none!important}
+    html.guest-link #screenEditor > *:not(#screenPhone){display:none!important}
+    html.guest-link #screenPhone{display:block!important;visibility:visible!important}
+    html.guest-link #screenPhone #previewTopBar,html.guest-link #screenPhone .edge-arrow,html.guest-link #screenPhone #backArrowBtn{display:none!important}
+    html.guest-link #appRoot > .container{display:block!important;visibility:visible!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;pointer-events:auto!important;margin:0!important;padding:0!important}
+  </style>
+  <link rel="stylesheet" href="css/styles.css?v=20261227z70" />
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+  <script>
+    (function(){try{if(localStorage.getItem("hd_editor_theme")==="dark"){var d=document.documentElement;d.classList.add("hd-dark");d.classList.add("hd-dark-pre");}}catch(e){}})();
+  </script>
+  <style id="hdEarlyThemeCss">
+    html.hd-dark-pre{background:#0b0f19!important;color-scheme:dark;}
+    html.hd-dark-pre body{background:#0b0f19!important;color:#f1f5f9!important;}
+    html.hd-dark-pre #authGate{background:#090d16!important;}
+    html.hd-dark-pre #authGate>div{background:#1e293b!important;border-color:#334155!important;color:#f1f5f9!important;}
+    html.hd-dark-pre header,html.hd-dark-pre .screen-tabs{background:#111827!important;border-color:#1f2937!important;color:#f8fafc!important;}
+    html.hd-dark-pre #screenEditor .step-card,html.hd-dark-pre #screenPool .step-card,html.hd-dark-pre #screenDashboard .step-card{background:#111827!important;border-color:#1f2937!important;color:#f1f5f9!important;}
+    html.hd-dark-pre #screenEditor .step-title,html.hd-dark-pre #screenPool .step-title,html.hd-dark-pre #screenDashboard .step-title{background:rgba(99,102,241,0.16)!important;color:#c7d2fe!important;}
+    html.hd-dark-pre #screenEditor input:not([type=color]):not([type=checkbox]):not([type=range]),html.hd-dark-pre #screenEditor textarea,html.hd-dark-pre #screenEditor select,html.hd-dark-pre #screenPool input{background:#1e293b!important;border-color:#334155!important;color:#f8fafc!important;}
+    html.hd-dark-pre .toggle-row,html.hd-dark-pre .pill-btn,html.hd-dark-pre .tab-btn{background:#1e293b!important;border-color:#334155!important;color:#e2e8f0!important;}
+    html.hd-dark-pre .pill-btn.active,html.hd-dark-pre .tab-btn.active{background:#6366f1!important;border-color:#6366f1!important;color:#fff!important;}
+    html.hd-dark-pre #editorDraftBanner,html.hd-dark-pre #poolDraftBanner{background:transparent!important;border:none!important;}
+    html.hd-dark-pre #editorDraftBanner>div,html.hd-dark-pre #poolDraftBanner>div{background:#1e293b!important;border-color:#475569!important;color:#f1f5f9!important;}
+    html.hd-dark-pre #editorDraftBanner>div>div,html.hd-dark-pre #editorDraftBanner strong,html.hd-dark-pre #poolDraftBanner>div>div,html.hd-dark-pre #poolDraftBanner strong{color:#f1f5f9!important;}
+  </style>
+<style id="hdLegacyIsolationCss">
+  body.hd-t-main:not(.guest-fullscreen-mode) #appRoot > .container{display:none!important;visibility:hidden!important;width:0!important;height:0!important;max-height:0!important;overflow:hidden!important;pointer-events:none!important}
+  body.hd-t-main:not(.guest-fullscreen-mode) #appRoot > .container *{visibility:hidden!important}
+  body.hd-t-main:not(.guest-fullscreen-mode) #screenEditor,body.hd-t-main:not(.guest-fullscreen-mode) #boxPersonalName,body.hd-t-main:not(.guest-fullscreen-mode) .hd-pers-col{display:none!important;visibility:hidden!important;pointer-events:none!important}
+  body.hd-t-main:not(.guest-fullscreen-mode) .hd-legacy-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script id="hdRuntimeGuard">
+(function(){
+  "use strict";
+  function hideLegacy(){
+    try{
+      var b=document.body;
+      if(!b)return;
+      var isGuest=false;
+      try{ isGuest=!!new URLSearchParams(window.location.search).get("id"); }catch(e){}
+      if(isGuest||!b.classList.contains("hd-t-main")||b.classList.contains("guest-fullscreen-mode")){
+        var old=document.querySelectorAll(".hd-legacy-hidden");
+        for(var k=0;k<old.length;k++)old[k].classList.remove("hd-legacy-hidden");
+        return;
+      }
+      var cs=document.querySelectorAll(".container");
+      for(var i=0;i<cs.length;i++){ var c=cs[i]; if(c.closest&&c.closest("#hdTView"))continue; c.classList.add("hd-legacy-hidden"); }
+      var se=document.getElementById("screenEditor"); if(se&&!(se.closest&&se.closest("#hdTView")))se.classList.add("hd-legacy-hidden");
+      var bp=document.getElementById("boxPersonalName"); if(bp&&!(bp.closest&&bp.closest("#hdTView")))bp.classList.add("hd-legacy-hidden");
+      var pc=document.querySelectorAll(".hd-pers-col"); for(var j=0;j<pc.length;j++){ if(!(pc[j].closest&&pc[j].closest("#hdTView")))pc[j].classList.add("hd-legacy-hidden"); }
+    }catch(e){}
+  }
+  window.__hdHideLegacy=hideLegacy;
+  function checkVersion(){
+    try{
+      var nv="";
+      try{ if(window.AndroidUpdater&&typeof window.AndroidUpdater.getVersion==="function")nv=String(window.AndroidUpdater.getVersion()||"").trim(); }catch(e){}
+      var jv=String(window.HD_APP_VERSION||"").trim();
+      if(nv&&jv&&nv!==jv){
+        var k="hd_ver_reload_"+nv+"_"+jv;
+        if(!sessionStorage.getItem(k)){ sessionStorage.setItem(k,"1"); location.reload(); }
+      }
+    }catch(e){}
+  }
+  function arm(){
+    hideLegacy();
+    setTimeout(hideLegacy,200);
+    setTimeout(checkVersion,700);
+    setTimeout(checkVersion,1800);
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",arm,{once:true}); } else { arm(); }
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden){ hideLegacy(); checkVersion(); } },{passive:true});
+  window.addEventListener("pageshow",function(){ hideLegacy(); },{passive:true});
+  window.addEventListener("load",function(){ hideLegacy(); setTimeout(checkVersion,300); },{once:true});
+  document.addEventListener("change",function(e){ try{ if(e.target&&e.target.id==="chkPersonalName")setTimeout(hideLegacy,0); }catch(_){} },true);
+  document.addEventListener("click",function(e){ try{ if(e.target&&e.target.closest&&e.target.closest('[data-t="mod-toggle"]')){ setTimeout(hideLegacy,0); setTimeout(hideLegacy,80); } }catch(_){} },true);
+})();
+</script>
+<style id="hdNoScrollbarCss">html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}</style>
+</head>
+<body>
+  <div id="appRoot"></div>
+  <script defer src="core/version.js?v=20261227z70"></script>
+<script defer src="core/module_flags.js?v=20261227z70"></script>
+  <script defer src="core/stability.js?v=20261227z70"></script>
+  <script defer src="core/hd_core.js?v=20261227z70"></script>
+  <script defer src="core/template_dom.js?v=20261227z70"></script>
+  <script defer src="core/engine.js?v=20261227z70"></script>
+  <script defer src="core/hd_bridge.js?v=20261227z70"></script>
+  <script defer src="core/features.js?v=20261227z70"></script>
+  <script defer src="core/cart.js?v=20261227z70"></script>
+  <script defer src="core/responsive.js?v=20261227z70"></script>
+  <script defer src="core/perf_guard.js?v=20261227z70"></script>
+  <script defer src="core/mobile_ui.js?v=20261227z70"></script>
+  <script defer src="core/security.js?v=20261227z70"></script>
+  <script defer src="core/privacy_rules.js?v=20261227z70"></script>
+  <script defer src="core/input_limits.js?v=20261227z70"></script>
+  <script defer src="core/compact_editor.js?v=20261227z70"></script>
+  <script defer src="mods/ad_service.js?v=20261227z70"></script>
+  <script defer src="mods/cloud.js?v=20261227z70"></script>
+  <script defer src="mods/guests.js?v=20261227z70"></script>
+  <script defer src="mods/introfx.js?v=20261227z70"></script>
+  <script defer src="mods/weather_seasons.js?v=20261227z70"></script>
+  <script defer src="mods/runaway_no.js?v=20261227z70"></script>
+  <script defer src="mods/locationfx.js?v=20261227z70"></script>
+  <script defer src="mods/audiofx.js?v=20261227z70"></script>
+  <script defer src="mods/rsvp_sync.js?v=20261227z70"></script>
+  <script defer src="core/celebration_engine.js?v=20261227z70"></script>
+  <script defer src="mods/fanfare.js?v=20261227z70"></script>
+  <script defer src="mods/fireworks.js?v=20261227z70"></script>
+  <script defer src="mods/ribbons.js?v=20261227z70"></script>
+  <script defer src="mods/fireworks_click.js?v=20261227z70"></script>
+  <script defer src="mods/wishlist.js?v=20261227z70"></script>
+  <script defer src="mods/organizer_dash.js?v=20261227z70"></script>
+  <script defer src="mods/navigation_ux.js?v=20261227z70"></script>
+  <script defer src="mods/birthday_bonus.js?v=20261227z70"></script>
+  <script defer src="mods/wall_and_extras.js?v=20261227z70"></script>
+  <script defer src="mods/device_lock.js?v=20261227z70"></script>
+  <script defer src="mods/drafts_autosave.js?v=20261227z70"></script>
+  <script defer src="mods/custom_bg.js?v=20261227z70"></script>
+  <script defer src="mods/vip_fonts.js?v=20261227z70"></script>
+  <script defer src="mods/emoji_text.js?v=20261227z70"></script>
+  <script defer src="mods/mode_poll.js?v=20261227z70"></script>
+  <script defer src="mods/share_center.js?v=20261227z70"></script>
+  <script defer src="mods/auth_oauth.js?v=20261227z70"></script>
+  <script defer src="core/start_preview.js?v=20261227z70"></script>
+  <script defer src="mods/wax_seal_3d.js?v=20261227z70"></script>
+  <script defer src="mods/travel_picker.js?v=20261227z70"></script>
+  <script defer src="mods/intro_curtains.js?v=20261227z70"></script>
+  <script defer src="mods/intro_giftbox.js?v=20261227z70"></script>
+  <script defer src="mods/intro_blinds.js?v=20261227z70"></script>
+  <script defer src="core/native_bridge.js?v=20261227z70"></script>
+  <script defer src="mods/party_roles.js?v=20261227z70"></script>
+  <script defer src="mods/combo_discount.js?v=20261227z70"></script>
+  <script defer src="core/feature_flags.js?v=20261227z70"></script>
+<script defer src="core/perf_manager.js?v=20261227z70"></script>
+<script defer src="mods/brand_assets.js?v=20261227z70"></script><script defer src="mods/theme_switcher.js?v=20261227z70"></script>  <script defer src="mods/native_calendar.js?v=20261227z70"></script>
+  <script defer src="mods/event_lifecycle.js?v=20261227z70"></script>
+  <script defer src="mods/party_album.js?v=20261227z70"></script>
+  <script defer src="mods/album_comments.js?v=20261227z70"></script>
+  <script defer src="mods/native_selfie.js?v=20261227z70"></script>
+  <script defer src="mods/shop.js?v=20261227z70"></script>
+  <script defer src="mods/invitation_restore.js?v=20261227z70"></script>
+  <script defer src="mods/ui_polish.js?v=20261227z70"></script>
+  <script defer src="mods/profile_avatar.js?v=20261227z70"></script>
+  <script defer src="mods/app_update.js?v=20261227z70"></script>
+  <script defer src="mods/push_notifications.js?v=20261227z70"></script>
+  <script defer src="core/release_ready.js?v=20261227z70"></script>
+  <script defer src="mods/bottom_nav.js?v=20261227z70"></script>
+  <script defer src="mods/modules_event_context.js?v=20261227z70"></script>
+  <script defer src="mods/event_sheet.js?v=20261227z70"></script>
+  <script defer src="mods/profile_hub.js?v=20261227z70"></script>
+  <script defer src="mods/test_shell.js?v=20261227z70"></script>
+  <script defer src="mods/safe_area.js?v=20261227z70"></script>
+  <script defer src="mods/design_system.js?v=20261227z70"></script>
+  <script defer src="mods/stories_header.js?v=20261227z70"></script>
+  <script defer src="mods/nav_capsule.js?v=20261227z70"></script>
+  <script defer src="mods/modal_gestures.js?v=20261227z70"></script>
+  <script defer src="mods/guest_postparty.js?v=20261227z70"></script>
+</body>
+</html>

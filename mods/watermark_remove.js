@@ -1,0 +1,1 @@
+HD.addToggle({step:9,id:"chkRemoveWm",cost:50,cartKey:"removeWm",vipHalf:!0,highlight:!0,label:"🚫 Без водяного знака"}),HD.onRender(function(){var e=document.getElementById("viewWatermark"),t=document.getElementById("chkRemoveWm"),m=!!(HD.state.paid.removeWm||t&&t.checked||HD.vault.isVip());e&&(e.style.display=m?"none":"block")});

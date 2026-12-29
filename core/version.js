@@ -1,0 +1,1 @@
+window.HD_APP_VERSION="0.0147",window.HD_APP_BUILD_DATE="2026-12-29";

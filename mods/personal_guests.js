@@ -1,0 +1,1 @@
+!function(){function t(){document.querySelectorAll("button").forEach(function(t){-1!==(t.getAttribute("onclick")?t.getAttribute("onclick"):"").indexOf("addPersonalGuest")&&(t.textContent="+")})}setInterval(t,250),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",t):t()}();
