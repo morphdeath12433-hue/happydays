@@ -1,12 +1,12 @@
 {
-  "version": "0.0156",
-  "versionCode": 147,
+  "version": "0.0157",
+  "versionCode": 148,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0156/happydays-0.0156.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0156",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0157/happydays-0.0157.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0157",
   "notes": {
     "fix": [
-      "Плотность градиента под нижней капсулой изменена с 60% на 30%: 30% внизу экрана и 0% на верхней точке капсулы"
+      "Плотность градиента под нижней капсулой изменена с 30% на 90%: 90% внизу экрана и 0% на верхней точке капсулы"
     ],
     "changes": [],
     "added": []
