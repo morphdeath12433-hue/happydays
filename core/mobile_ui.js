@@ -47,7 +47,7 @@
   st.textContent=[
     "html.hd-kb-open #hdTNav{transform:translateY(calc(-1 * var(--hd-kb-offset,0px)))!important;transition:transform .18s ease!important;}",
     "html.hd-kb-open #hdTView{padding-bottom:calc(24px + var(--hd-kb-offset,0px) + env(safe-area-inset-bottom,0px))!important;}",
-    "html.hd-kb-open .hd-sheet-overlay,html.hd-kb-open .modal-backdrop,html.hd-kb-open #hdProfileModal,html.hd-kb-open #authGate,html.hd-kb-open #hdVipModal,html.hd-kb-open #hdUpdateModal,html.hd-kb-open #hdPremiumModal,html.hd-kb-open #adModal{padding-bottom:calc(var(--hd-kb-offset,0px) + env(safe-area-inset-bottom,0px) + 16px)!important;}",
+    "html.hd-kb-open .hd-sheet-overlay,html.hd-kb-open .modal-backdrop,html.hd-kb-open #hdProfileModal,html.hd-kb-open #authGate,html.hd-kb-open #hdVipModal,html.hd-kb-open #hdUpdateModal,html.hd-kb-open #hdPremiumModal,html.hd-kb-open #hdModal{padding-bottom:calc(var(--hd-kb-offset,0px) + env(safe-area-inset-bottom,0px) + 16px)!important;}",
     "html.hd-kb-open .hd-sheet-body{padding-bottom:calc(24px + var(--hd-kb-offset,0px) + env(safe-area-inset-bottom,0px))!important;}",
     "html.hd-kb-open .hd-sheet{max-height:calc(100dvh - var(--hd-kb-offset,0px) - env(safe-area-inset-top,0px) - 8px)!important;}"
   ].join("\n");

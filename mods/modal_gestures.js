@@ -10,7 +10,7 @@
   var DEFS = [
     { key: "eventSheet", root: "#hdEventSheetOverlay", target: function (r) { return r.querySelector(".hd-sheet"); }, z: 10100, close: "eventSheet", nativeDrag: true },
     { key: "selfieLightbox", root: "#hdSelfieLightbox", target: function (r) { return r; }, z: 10120, close: "selfieLightbox", overlay: true },
-    { key: "adModal", root: "#adModal", target: function (r) { return r.querySelector("#adModalContent") || r.firstElementChild || r; }, z: 10095, close: "adModal" },
+    { key: "hdModal", root: "#hdModal", target: function (r) { return r.querySelector("#hdModalContent") || r.firstElementChild || r; }, z: 10095, close: "hdModal" },
     { key: "profile", root: "#hdProfileModal", target: function (r) { return r.querySelector(".hd-profile-card") || r.firstElementChild || r; }, z: 10060, close: "profile", noHandle: true },
     { key: "vip", root: "#hdVipModal", target: function (r) { return r.querySelector(".hd-vip-card") || r.firstElementChild || r; }, z: 10055, close: "vip", noHandle: true },
     { key: "premium", root: "#hdPremiumModal", target: function (r) { return r.querySelector(".hd-premium-sheet"); }, z: 10090, close: "premium", mode: "premium" },
@@ -364,7 +364,7 @@
   function closeDef(def, root) {
     if (!root) return;
     var target = def.target(root);
-    if (def.close !== "adModal") resetDef(def, root, target);
+    if (def.close !== "hdModal") resetDef(def, root, target);
     switch (def.close) {
       case "eventSheet":
         if (window.hdEventSheet && typeof window.hdEventSheet.close === "function") window.hdEventSheet.close();
@@ -398,7 +398,7 @@
         if (typeof window.hdBgCloseEditor === "function") { try { window.hdBgCloseEditor(); } catch (e) {} }
         root.classList.remove("open");
         break;
-      case "adModal":
+      case "hdModal":
         var ab = root.querySelector("[data-hd-close], [data-hd-shop-close], .hd-access-close, .modal-close");
         var hideAd = function () {
           if (ab) { try { ab.click(); } catch (e) {} }
