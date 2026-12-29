@@ -1,15 +1,16 @@
 {
-  "version": "0.0149",
-  "versionCode": 140,
-  "publishedAt": "2026-12-29",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0149/happydays-0.0149.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0149",
+  "version": "0.0150",
+  "versionCode": 141,
+  "publishedAt": "2026-12-30",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0150/happydays-0.0150.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0150",
   "notes": {
     "fix": [
-      "Магазин искр снова открывается по нажатию на баланс — окно больше не скрывается блокировщиками рекламы",
-      "Внутренние модальные окна переименованы, чтобы не попадать под фильтры AdGuard и подобных расширений"
+      "Нижняя капсула: одинаковая высота у всех кнопок и активного выделения, равные отступы от краёв и между кнопками"
     ],
-    "changes": [],
+    "changes": [
+      "Исправление применяется в веб-версии, Android и iOS"
+    ],
     "added": []
   },
   "history": []
