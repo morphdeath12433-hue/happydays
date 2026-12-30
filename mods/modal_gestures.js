@@ -42,7 +42,7 @@
       ".hd-modal-handle-premium .hd-modal-arrow-down{opacity:.4}",
       ".hd-premium-full .hd-modal-handle-premium .hd-modal-arrow-down{opacity:.8}",
       "#hdPremiumModal:not(.hd-premium-full) .hd-modal-handle-premium .hd-modal-arrow-up{opacity:.8}",
-      ".hd-modal-handle-sticky{position:sticky;top:0;left:auto;transform:none;margin:0 auto -28px}",
+      ".hd-modal-handle-sticky{position:sticky;top:calc(var(--hd-handle-pad,0px) * -1);left:auto;transform:none;margin:calc(var(--hd-handle-pad,0px) * -1) auto 0}",
       ".hd-modal-rel{position:relative!important}",
       ".hd-modal-drag-target{transform:translate3d(0,var(--sheet-y,0px),0);transition:transform .24s cubic-bezier(.2,.8,.2,1);will-change:transform;contain:layout style paint}",
       ".hd-modal-drag-target.dragging{transition:none!important}",
@@ -154,14 +154,22 @@
     if (!target.classList.contains("hd-modal-drag-target")) {
       target.classList.add("hd-modal-drag-target");
       if (!def.overlay && getComputedStyle(target).position === "static") target.classList.add("hd-modal-rel");
-      if (def.mode === "premium") {
-        target.classList.remove("hd-modal-handle-sticky");
-      } else {
-        try {
-          var oy = getComputedStyle(target).overflowY;
-          if (oy === "auto" || oy === "scroll") handle.classList.add("hd-modal-handle-sticky");
-        } catch (e) {}
-      }
+    }
+    if (def.mode === "premium") {
+      handle.classList.remove("hd-modal-handle-sticky");
+      handle.style.removeProperty("--hd-handle-pad");
+    } else {
+      try {
+        var oy = getComputedStyle(target).overflowY;
+        if (oy === "auto" || oy === "scroll") {
+          var padTop = parseFloat(getComputedStyle(target).paddingTop) || 0;
+          handle.classList.add("hd-modal-handle-sticky");
+          handle.style.setProperty("--hd-handle-pad", padTop + "px");
+        } else {
+          handle.classList.remove("hd-modal-handle-sticky");
+          handle.style.removeProperty("--hd-handle-pad");
+        }
+      } catch (e) {}
     }
     bindHandle(def, root, target, handle);
   }
