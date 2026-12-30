@@ -114,6 +114,7 @@ function injectCss(){
     "html:not(.guest-link) header.hd-sh[data-mode='internal']{background:linear-gradient(to bottom,#ffffff 0%,rgba(255,255,255,0.3) 100%)!important}",
     "html:not(.guest-link) body.hd-dark header.hd-sh[data-mode='internal']{background:linear-gradient(to bottom,#0B0F19 0%,rgba(11,15,25,0.3) 100%)!important}",
     "html:not(.guest-link) header.hd-sh[data-mode='internal']::before,html:not(.guest-link) header.hd-sh[data-mode='internal']::after{display:none!important}",
+    "html:not(.guest-link) body.hd-t-preview header.hd-sh,html:not(.guest-link) body.hd-t-preview #appRoot > header{display:none!important}",
     "html:not(.guest-link) body.hd-t-main.hd-sh-internal:not(.guest-fullscreen-mode) #appRoot{height:0!important;min-height:0!important;padding-bottom:0!important;overflow:visible!important}",
     "html:not(.guest-link) body.hd-sh-internal header.hd-sh[data-mode='internal']{position:fixed!important;left:0!important;right:0!important;top:0!important;width:100%!important;height:calc(max(4px,env(safe-area-inset-top,0px)) + 40px)!important}",
     "html:not(.guest-link) body.hd-sh-internal #hdTView{padding-top:calc(max(4px,env(safe-area-inset-top,0px)) + 62px)!important}",

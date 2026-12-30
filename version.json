@@ -1,15 +1,14 @@
 {
-  "version": "0.0171",
-  "versionCode": 162,
+  "version": "0.0172",
+  "versionCode": 163,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0171/happydays-0.0171.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0171",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0172/happydays-0.0172.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0172",
   "notes": {
-    "fix": [],
-    "changes": [
-      "Подложка нижней капсулы меню теперь начинается с середины капсулы",
-      "В профиле у праздников появилось меню из трёх точек: Изменить, Шаблон, Удалить"
+    "fix": [
+      "В предпросмотре приглашения верхняя шапка приложения больше не отображается"
     ],
+    "changes": [],
     "added": []
   },
   "history": []
