@@ -1,13 +1,11 @@
 {
-  "version": "0.0180",
-  "versionCode": 171,
+  "version": "0.0181",
+  "versionCode": 172,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0180/happydays-0.0180.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0180",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0181/happydays-0.0181.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0181",
   "notes": {
-    "fix": [
-      "В шаге «Важные детали» мастера убраны кнопки быстрого добавления «+ Алкоголь», «+ Парковка», «+ Пароль» и «+ Тайминг»"
-    ],
+    "fix": [],
     "changes": [],
     "added": []
   },
