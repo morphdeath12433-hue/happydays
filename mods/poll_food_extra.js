@@ -214,11 +214,18 @@
         '<div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:' + sub + ';">Ответы гостя</div><div style="font-size:18px;font-weight:800;margin-top:2px;">' + esc(name) + '</div></div>' +
         '<button type="button" id="hdGuestDetailClose" aria-label="Закрыть" style="border:none;background:transparent;color:' + fg + ';font-size:26px;line-height:1;padding:4px 8px;cursor:pointer;">×</button>' +
       '</div>' +
-      '<div id="hdGuestDetailBody" style="font-size:13px;line-height:1.65;">' + (details ? details.innerHTML : 'Нет дополнительных ответов') + '</div>';
+      '<div id="hdGuestDetailBody" style="font-size:13px;line-height:1.65;">' + (details ? details.innerHTML : 'Нет дополнительных ответов') + '</div>' +
+      '<div style="margin-top:16px;"><button type="button" id="hdGuestDeleteBtn" style="width:100%;min-height:46px;border:1px solid rgba(239,68,68,.35);border-radius:999px;background:rgba(239,68,68,.10);color:#dc2626;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Удалить гостя</button></div>';
     wrap.appendChild(sheet);
     wrap.addEventListener("click", function (ev) { if (ev.target === wrap) closeGuestModal(); });
     document.body.appendChild(wrap);
     var btn = $("hdGuestDetailClose"); if (btn) btn.onclick = closeGuestModal;
+    var delBtn = $("hdGuestDeleteBtn");
+    if (delBtn) delBtn.onclick = function () {
+      if (!window.confirm("Вы действительно хотите удалить гостя?")) return;
+      try { if (typeof window.hdDeleteGuest === "function") window.hdDeleteGuest(name); } catch (e) {}
+      closeGuestModal();
+    };
   }
   document.addEventListener("click", function (ev) {
     var t = ev.target;
