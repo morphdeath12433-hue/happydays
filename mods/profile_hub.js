@@ -208,7 +208,51 @@ function openReceivedInvite(slug,guest,code){
   location.href=url;
   return true;
 }
+function forgetReceivedInvite(slug){
+  slug=String(slug||"").trim();
+  if(!slug)return false;
+  var arr=readJson(RECEIVED_KEY,[]);
+  if(!Array.isArray(arr))return false;
+  var next=arr.filter(function(x){return String(x&&(x.slug||x.id)||"").trim()!==slug;});
+  if(next.length===arr.length)return false;
+  writeJson(RECEIVED_KEY,next);
+  try{window.dispatchEvent(new CustomEvent("hd-received-invites-changed"));}catch(e){}
+  try{schedule();}catch(e){}
+  return true;
+}
+var invitesValidating=false,invitesValidatedAt=0;
+function validateReceivedInvites(force){
+  if(invitesValidating)return;
+  if(!force&&Date.now()-invitesValidatedAt<12e4)return;
+  if(typeof window.hdRpc!=="function")return;
+  var arr=readJson(RECEIVED_KEY,[]);
+  if(!Array.isArray(arr)||!arr.length){invitesValidatedAt=Date.now();return;}
+  invitesValidating=true;
+  var pending=arr.length,changed=false;
+  function finish(){
+    invitesValidating=false;invitesValidatedAt=Date.now();
+    if(changed){try{window.dispatchEvent(new CustomEvent("hd-received-invites-changed"));}catch(e){}try{schedule();}catch(e){}}
+  }
+  arr.forEach(function(inv){
+    (function(entry){
+      var slug=String(entry&&(entry.slug||entry.id)||"").trim();
+      if(!slug){if(--pending<=0)finish();return;}
+      Promise.resolve(window.hdRpc("hd_get_invitation",{p_slug:slug,p_guest:String(entry.code||"").trim()||null})).then(function(r){
+        var missing=r&&(r.status===404||(r.ok&&!r.data)||(r.data&&r.data.ok===false&&r.data.error==="NOT_FOUND"));
+        if(missing){
+          var cur=readJson(RECEIVED_KEY,[]);
+          if(Array.isArray(cur)){
+            var next=cur.filter(function(x){return String(x&&(x.slug||x.id)||"").trim()!==slug;});
+            if(next.length!==cur.length){writeJson(RECEIVED_KEY,next);changed=true;}
+          }
+        }
+      }).catch(function(){}).then(function(){if(--pending<=0)finish();});
+    })(inv);
+  });
+}
 window.hdRememberReceivedInvite=rememberReceivedInvite;
+window.hdForgetReceivedInvite=forgetReceivedInvite;
+window.hdValidateReceivedInvites=validateReceivedInvites;
 window.hdGetReceivedInvites=receivedEvents;
 window.hdGetOwnedEvents=function(){return sortEvents(collectOwnEvents());};
 window.hdOpenReceivedInvite=openReceivedInvite;
@@ -588,6 +632,7 @@ function start(){
   if(started)return;
   started=true;
   window.HD_ACTIVE_MODS.profile_hub=!0;
+  setTimeout(function(){try{validateReceivedInvites(true);}catch(e){}},900);
   textRestore.clear();
   emojiRestore.length=0;
   rowRestore.length=0;
