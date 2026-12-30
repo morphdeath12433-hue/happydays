@@ -1,14 +1,12 @@
 {
-  "version": "0.0167",
-  "versionCode": 158,
+  "version": "0.0168",
+  "versionCode": 159,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0167/happydays-0.0167.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0167",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0168/happydays-0.0168.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0168",
   "notes": {
     "fix": [
-      "Мини-сторисы лесенки увеличиваются при протягивании шапки вниз (не более чем на 50%) и уменьшаются при закрытии",
-      "При начале сворачивания шапки крупные сторисы сразу скрываются и показывается лесенка",
-      "Время жизни сторис ограничено 24 часами"
+      "Требуемый путь пальца для раскрытия и сворачивания шапки увеличен в 3 раза, чтобы исключить случайные срабатывания"
     ],
     "changes": [],
     "added": []

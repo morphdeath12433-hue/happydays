@@ -1235,11 +1235,11 @@ function ensureObservingView(){
     }
     function openPullP(dy){
       dy=Math.max(0,Number(dy)||0);
-      return Math.max(0,Math.min(1,dy/(172.5+dy*0.4025)));
+      return Math.max(0,Math.min(1,dy/(517.5+dy*0.4025)));
     }
     function closePullP(dy){
       var up=Math.max(0,-(Number(dy)||0));
-      return Math.max(0,Math.min(1,1-up/(161+up*0.4025)));
+      return Math.max(0,Math.min(1,1-up/(483+up*0.4025)));
     }
     function openFirstStory(){
       if(!trackEl)return false;
