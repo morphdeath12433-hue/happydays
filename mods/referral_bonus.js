@@ -2,8 +2,9 @@
   "use strict";
   if(window.__hdReferralBonusLoaded)return;
   window.__hdReferralBonusLoaded=!0;
-  var FRIENDS_KEY="hd_friend_birthdays_v1";
+  var CACHE_KEY="hd_friend_birthday_cache_v1";
   var GUEST_KEY="hd_referral_guest_id_v1";
+  var outgoingList=[],incomingList=[],loadingFriends=false,loadedFriends=false,activeBdayTab="sharedMe";
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function toast(msg){
     try{if(typeof window.showToast==="function"){window.showToast(msg);return;}}catch(e){}
@@ -89,17 +90,18 @@
     }catch(e){return null;}
   }
   window.hdClaimFirstHolidayBonus=claimFirstHolidayBonus;
-  function readFriends(){
-    try{var a=JSON.parse(localStorage.getItem(FRIENDS_KEY)||"[]");return Array.isArray(a)?a.filter(function(x){return x&&x.name&&x.birthday&&x.consent;}):[];}catch(e){return[];}
+
+  // ---- Friends' birthdays: consent requests by account email ----
+  function hasSession(){
+    try{var s=window.HD_CLOUD&&typeof window.HD_CLOUD.getSession==="function"?window.HD_CLOUD.getSession():null;return !!(s&&s.access_token);}catch(e){return false;}
   }
-  function writeFriends(a){try{localStorage.setItem(FRIENDS_KEY,JSON.stringify(a||[]));}catch(e){}}
   function parseBirthday(v){
     var s=String(v||"").trim();
     var m=/^(\d{1,2})[.\-\/](\d{1,2})(?:[.\-\/](\d{4}))?$/.exec(s);
     if(!m)return null;
     var d=+m[1],mo=+m[2];
     if(d<1||d>31||mo<1||mo>12)return null;
-    return {d:d,m:mo,y:m[3]?+m[3]:0,text:("0"+d).slice(-2)+"."+("0"+mo).slice(-2)};
+    return {d:d,m:mo,text:("0"+d).slice(-2)+"."+("0"+mo).slice(-2)};
   }
   function daysUntil(b){
     var now=new Date();now.setHours(0,0,0,0);
@@ -107,26 +109,83 @@
     if(target<now)target=new Date(now.getFullYear()+1,b.m-1,b.d,0,0,0,0);
     return Math.round((target-now)/86400000);
   }
+  function readCache(){try{var a=JSON.parse(localStorage.getItem(CACHE_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+  function writeCache(a){try{localStorage.setItem(CACHE_KEY,JSON.stringify(a||[]));}catch(e){}}
   window.hdGetFriendBirthdays=function(){
-    return readFriends().map(function(x){var p=parseBirthday(x.birthday);if(!p)return null;return {id:x.id,name:x.name,birthday:p.text,daysUntil:daysUntil(p),consent:true};}).filter(Boolean).sort(function(a,b){return a.daysUntil-b.daysUntil;});
+    return readCache().map(function(x){var p=parseBirthday(x.birthday);if(!p)return null;return {id:x.id,name:x.name||x.email||"Друг",email:x.email||"",birthday:p.text,daysUntil:daysUntil(p),consent:true};}).filter(Boolean).sort(function(a,b){return a.daysUntil-b.daysUntil;});
   };
   window.hdGetFriendBirthdayStories=function(){
     var arr=window.hdGetFriendBirthdays().filter(function(x){return x.daysUntil>=0&&x.daysUntil<=30;});
     return arr.map(function(x){
       var when=x.daysUntil===0?"Сегодня":(x.daysUntil===1?"Завтра":"Через "+x.daysUntil+" дн.");
       var label=x.name.length>13?x.name.slice(0,12)+"…":x.name;
-      return {key:"bday:"+x.id+"-"+x.birthday,emoji:"🎂",label:label,title:"🎂 День рождения: "+x.name,text:when+" день рождения у "+x.name+" ("+x.birthday+").",bullets:["Напоминание добавлено с согласия друга.","Создайте приглашение или подготовьте поздравление заранее."],cta:"Создать приглашение",tab:"create"};
+      return {key:"bday:"+x.id+"-"+x.birthday,emoji:"🎂",label:label,title:"🎂 День рождения: "+x.name,text:when+" день рождения у "+x.name+" ("+x.birthday+").",bullets:["Напоминание доступно с согласия друга.","Он может отозвать согласие в своём профиле в любой момент."],cta:"Создать приглашение",tab:"create"};
     });
   };
-  function renderFriendsList(){
-    var box=document.getElementById("hdFriendsBdayList");if(!box)return;
-    var arr=window.hdGetFriendBirthdays();
-    if(!arr.length){box.innerHTML='<div class="hd-t-help">Пока нет друзей. Добавьте день рождения друга — напоминание появится в карусели на главной.</div>';return;}
-    box.innerHTML=arr.map(function(x){
-      var d=x.daysUntil===0?"сегодня":"через "+x.daysUntil+" дн.";
-      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.2);font-size:13px;"><span><b>'+esc(x.name)+'</b> · '+esc(x.birthday)+' <span style="color:#6b7280;">('+d+')</span></span><button type="button" class="hd-friend-bday-del" data-id="'+esc(x.id)+'" aria-label="Удалить" style="border:0;background:transparent;color:#dc2626;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px;">×</button></div>';
+  function statusText(s){
+    if(s==="pending")return "Ожидает подтверждения";
+    if(s==="accepted")return "Согласие получено";
+    if(s==="declined")return "Запрос отклонён";
+    if(s==="revoked")return "Согласие отозвано";
+    return s||"";
+  }
+  function bdayDeleteBtn(id,label){
+    return '<button type="button" data-hd-bday-del="'+esc(id)+'" aria-label="'+esc(label||"Удалить")+'" style="flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(148,163,184,.45);border-radius:10px;background:transparent;color:#dc2626;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  }
+  function renderFriendLists(){
+    var listBox=document.getElementById("hdBdayList");
+    if(!listBox)return;
+    var tabs=document.querySelectorAll("[data-hd-bday-tab]");
+    for(var ti=0;ti<tabs.length;ti++){var onTab=tabs[ti].getAttribute("data-hd-bday-tab")===activeBdayTab;tabs[ti].classList.toggle("active",onTab);tabs[ti].setAttribute("aria-pressed",onTab?"true":"false");}
+    if(!hasSession()){
+      listBox.innerHTML='<div class="hd-t-help">Войдите в аккаунт, чтобы отправлять запросы и подтверждать согласие.</div>';
+      return;
+    }
+    if(loadingFriends&&!loadedFriends){listBox.innerHTML='<div class="hd-t-help">Загрузка…</div>';return;}
+    var arr=activeBdayTab==="sharedMe"?outgoingList:incomingList;
+    if(!arr.length){
+      listBox.innerHTML=activeBdayTab==="sharedMe"?'<div class="hd-t-help">Вы ещё никому не отправляли запросы.</div>':'<div class="hd-t-help">Входящих запросов пока нет.</div>';
+      return;
+    }
+    var rowStyle='flex:0 0 56px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(148,163,184,.06);';
+    var infoStyle='min-width:0;flex:1;';
+    var nameStyle='display:block;font-size:13px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+    var subStyle='display:block;font-size:11px;color:#6b7280;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+    listBox.innerHTML=arr.map(function(r){
+      var name=esc(r.name||r.email||"Друг"),email=esc(r.email||"");
+      var rowInner="";
+      if(activeBdayTab==="iShared"){
+        var on=r.status==="accepted";
+        var toggle='<button type="button" class="hd-t-switch'+(on?" on":"")+'" data-hd-bday-toggle="'+esc(r.id)+'" data-on="'+(on?"1":"0")+'" aria-pressed="'+(on?"true":"false")+'" aria-label="'+(on?"Отозвать согласие":"Разрешить показ дня рождения")+'" title="'+(on?"Отозвать согласие":"Разрешить показ дня рождения")+'"></button>';
+        var sub=email+(r.status==="pending"?" · просит показывать ваш день рождения":" · "+statusText(r.status));
+        rowInner='<div style="'+infoStyle+'"><b style="'+nameStyle+'">'+name+'</b><span style="'+subStyle+'">'+sub+'</span></div><div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;">'+toggle+bdayDeleteBtn(r.id,"Удалить запрос")+'</div>';
+      }else{
+        var st=r.status==="accepted"&&r.birthday?"ДР "+esc(r.birthday):statusText(r.status);
+        var sub2=email+(st?" · "+st:"");
+        rowInner='<div style="'+infoStyle+'"><b style="'+nameStyle+'">'+name+'</b><span style="'+subStyle+'">'+sub2+'</span></div>'+bdayDeleteBtn(r.id,"Удалить напоминание");
+      }
+      return '<div class="hd-bday-row" data-hd-bday-row="'+esc(r.id)+'" style="'+rowStyle+'">'+rowInner+'</div>';
     }).join("");
   }
+  async function refreshFriendBirthdays(){
+    if(!hasSession()||typeof window.hdRpc!=="function"){renderFriendLists();return;}
+    if(loadingFriends)return;
+    loadingFriends=true;
+    try{
+      var r=await window.hdRpc("hd_birthday_requests_list",{});
+      if(r&&r.ok&&r.data&&r.data.ok){
+        outgoingList=Array.isArray(r.data.outgoing)?r.data.outgoing:[];
+        incomingList=Array.isArray(r.data.incoming)?r.data.incoming:[];
+        var accepted=outgoingList.filter(function(x){return x&&x.status==="accepted"&&x.birthday;}).map(function(x){return {id:x.id,name:x.name||x.email||"Друг",email:x.email||"",birthday:String(x.birthday||"").trim()};});
+        writeCache(accepted);
+        loadedFriends=true;
+        try{document.dispatchEvent(new CustomEvent("hd-friend-birthdays-changed"));}catch(e){}
+      }
+    }catch(e){}
+    loadingFriends=false;
+    renderFriendLists();
+  }
+  window.hdRefreshFriendBirthdays=refreshFriendBirthdays;
   function injectProfileCard(){
     try{
       var birth=document.getElementById("profBirthday");
@@ -134,47 +193,79 @@
       var card=birth.closest?birth.closest(".hd-t-card"):null;
       if(!card||!card.parentNode)return;
       var el=document.createElement("div");el.id="hdFriendsBdayCard";el.className="hd-t-card hd-shape-scope";
-      el.innerHTML='<div class="hd-t-lbl">Дни рождения друзей</div><div class="hd-t-help" style="margin-bottom:8px;">Напоминания появляются в карусели на главной. Добавляйте только тех, кто согласился делиться датой рождения.</div><div id="hdFriendsBdayList"></div><button type="button" class="hd-t-btn soft mini" id="hdFriendBdayAddBtn" style="margin-top:10px;">＋ Добавить друга</button><div id="hdFriendBdayForm" style="display:none;margin-top:10px;"><div class="hd-t-field"><label for="hdFriendBdayName">Имя друга</label><input class="hd-t-input" id="hdFriendBdayName" type="text" maxlength="40" placeholder="Например: Аня"></div><div class="hd-t-field"><label for="hdFriendBdayDate">Дата рождения</label><input class="hd-t-input" id="hdFriendBdayDate" type="text" inputmode="numeric" maxlength="5" placeholder="ДД.ММ"></div><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;margin:8px 0;"><input type="checkbox" id="hdFriendBdayConsent" style="margin-top:2px;"><span>Друг согласился, что эта дата будет использоваться для напоминаний.</span></label><div style="display:flex;gap:8px;"><button type="button" class="hd-t-btn" id="hdFriendBdaySave" style="flex:1;">Сохранить</button><button type="button" class="hd-t-btn soft" id="hdFriendBdayCancel">Отмена</button></div></div>';
+      el.innerHTML='<div class="hd-t-lbl">Дни рождения друзей</div><div class="hd-t-help" style="margin-bottom:10px;">Введите email аккаунта HappyDays и отправьте запрос. В списке появится имя из профиля. Друг подтвердит согласие в своём профиле и сможет отозвать его в любой момент; дата берётся из его профиля в формате ДД.ММ.</div><div style="display:flex;gap:8px;align-items:center;"><input class="hd-t-input" id="hdBdayEmail" type="email" maxlength="80" placeholder="email друга" style="flex:1;min-width:0;"><button type="button" class="hd-t-btn mini" id="hdBdaySendBtn" style="flex:0 0 auto;white-space:nowrap;">Отправить запрос</button></div><div style="display:flex;gap:8px;margin-top:12px;"><button type="button" class="hd-t-btn soft mini hd-bday-tab" data-hd-bday-tab="iShared" style="flex:1;">Я поделился</button><button type="button" class="hd-t-btn soft mini hd-bday-tab active" data-hd-bday-tab="sharedMe" style="flex:1;">Со мной поделились</button></div><div id="hdBdayList" class="hd-bday-list" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:304px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;"></div>';
       card.parentNode.insertBefore(el,card.nextSibling);
-      renderFriendsList();
+      renderFriendLists();
+      if(hasSession())refreshFriendBirthdays();
     }catch(e){}
+  }
+  var bdayBusy=false;
+  function withBusy(fn){if(bdayBusy)return;bdayBusy=true;Promise.resolve(fn()).catch(function(){}).then(function(){bdayBusy=false;});}
+  async function sendRequest(){
+    var inp=document.getElementById("hdBdayEmail");var email=inp?inp.value.trim():"";
+    if(!email||email.indexOf("@")<2){toast("Введите email друга");return;}
+    if(!hasSession()){toast("Войдите в аккаунт");return;}
+    try{
+      var r=await window.hdRpc("hd_birthday_request_send",{p_email:email});
+      var d=r&&r.data||{};
+      if(!r||!r.ok||!d.ok){
+        var e=d.error||"";
+        toast(e==="TARGET_NOT_FOUND"?"Пользователь с таким email не найден":e==="SELF_REQUEST"?"Нельзя отправить запрос самому себе":e==="BAD_EMAIL"?"Введите корректный email":e==="AUTH_REQUIRED"?"Войдите в аккаунт":"Не удалось отправить запрос");
+        return;
+      }
+      if(inp)inp.value="";activeBdayTab="sharedMe";
+      toast(d.already?"Запрос уже отправлен":"Запрос отправлен другу");
+      await refreshFriendBirthdays();
+    }catch(e){toast("Ошибка сети");}
   }
   document.addEventListener("click",function(ev){
     var t=ev.target;if(!t||!t.closest)return;
-    if(t.closest("#hdFriendBdayAddBtn")){
-      var f=document.getElementById("hdFriendBdayForm");if(f)f.style.display="block";return;
-    }
-    if(t.closest("#hdFriendBdayCancel")){
-      var f2=document.getElementById("hdFriendBdayForm");if(f2)f2.style.display="none";return;
-    }
-    if(t.closest("#hdFriendBdaySave")){
-      var nameIn=document.getElementById("hdFriendBdayName"),dateIn=document.getElementById("hdFriendBdayDate"),consent=document.getElementById("hdFriendBdayConsent");
-      var name=nameIn?nameIn.value.trim():"";var p=parseBirthday(dateIn?dateIn.value:"");
-      if(!name){toast("Введите имя друга");return;}
-      if(!p){toast("Укажите дату в формате ДД.ММ");return;}
-      if(!consent||!consent.checked){toast("Нужно согласие друга на напоминание");return;}
-      var arr=readFriends();arr.push({id:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),name:name,birthday:p.text,consent:true});writeFriends(arr);
-      try{document.dispatchEvent(new CustomEvent("hd-friend-birthdays-changed"));}catch(e){}
-      renderFriendsList();var f3=document.getElementById("hdFriendBdayForm");if(f3)f3.style.display="none";toast("Напоминание добавлено");
+    if(t.closest("#hdBdaySendBtn")){withBusy(sendRequest);return;}
+    var tabBtn=t.closest("[data-hd-bday-tab]");
+    if(tabBtn){activeBdayTab=tabBtn.getAttribute("data-hd-bday-tab")||"sharedMe";renderFriendLists();return;}
+    var toggle=t.closest("[data-hd-bday-toggle]");
+    if(toggle){
+      var id=toggle.getAttribute("data-hd-bday-toggle")||"";var wasOn=toggle.getAttribute("data-on")==="1";
+      toggle.classList.toggle("on",!wasOn);toggle.setAttribute("aria-pressed",!wasOn?"true":"false");toggle.setAttribute("data-on",!wasOn?"1":"0");toggle.disabled=true;
+      withBusy(async function(){
+        try{
+          var r=wasOn?await window.hdRpc("hd_birthday_request_revoke",{p_id:id}):await window.hdRpc("hd_birthday_request_respond",{p_id:id,p_accept:true});
+          var d=r&&r.data||{};
+          if(!r||!r.ok||!d.ok){
+            toggle.classList.toggle("on",wasOn);toggle.setAttribute("aria-pressed",wasOn?"true":"false");toggle.setAttribute("data-on",wasOn?"1":"0");
+            toast(d.error==="NO_BIRTHDAY"?"Сначала укажите день рождения в профиле (ДД.ММ)":"Не удалось изменить согласие");
+          }else{
+            toast(wasOn?"Согласие отозвано":"Согласие получено");
+            await refreshFriendBirthdays();
+          }
+        }catch(e){toggle.classList.toggle("on",wasOn);toast("Ошибка сети");}
+        toggle.disabled=false;
+      });
       return;
     }
-    var del=t.closest(".hd-friend-bday-del");
+    var del=t.closest("[data-hd-bday-del]");
     if(del){
-      var id=del.getAttribute("data-id")||"";var arr2=readFriends().filter(function(x){return x.id!==id;});writeFriends(arr2);
-      try{document.dispatchEvent(new CustomEvent("hd-friend-birthdays-changed"));}catch(e){}
-      renderFriendsList();return;
+      var did=del.getAttribute("data-hd-bday-del")||"";
+      withBusy(async function(){
+        try{
+          var r=await window.hdRpc("hd_birthday_request_delete",{p_id:did});
+          if(r&&r.ok&&r.data&&r.data.ok){toast("Напоминание удалено");await refreshFriendBirthdays();}
+          else toast("Не удалось удалить");
+        }catch(e){toast("Ошибка сети");}
+      });return;
     }
   },false);
   try{new MutationObserver(function(){injectProfileCard();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
   function init(){
+    try{if(!document.getElementById("hdBdayStyle")){var st=document.createElement("style");st.id="hdBdayStyle";st.textContent=".hd-bday-tab{opacity:.7}.hd-bday-tab.active{background:#6366f1!important;color:#fff!important;border-color:#6366f1!important;opacity:1}";document.head.appendChild(st);}}catch(e){}
     setTimeout(addDownloadCta,900);
     try{injectProfileCard();}catch(e){}
     setTimeout(function(){
       if(isGuestPage()||isNative())return;
-      var s=null;try{s=window.HD_CLOUD&&typeof window.HD_CLOUD.getSession==="function"?window.HD_CLOUD.getSession():null;}catch(e){}
-      if(s&&s.access_token)claimFirstHolidayBonus();
+      if(hasSession()){claimFirstHolidayBonus();refreshFriendBirthdays();}
     },1800);
-    try{document.addEventListener("hd-session-changed",function(){setTimeout(claimFirstHolidayBonus,1200);});}catch(e){}
+    try{document.addEventListener("hd-session-changed",function(){setTimeout(function(){claimFirstHolidayBonus();refreshFriendBirthdays();},1200);});}catch(e){}
+    try{document.addEventListener("hd-wallet",function(){if(hasSession()&&!loadedFriends)refreshFriendBirthdays();});}catch(e){}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 }();
