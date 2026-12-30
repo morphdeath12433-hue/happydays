@@ -381,8 +381,8 @@ window.HD_ACTIVE_MODS.wishlist=!0;
           var max=480,scale=Math.min(1,max/Math.max(img.width||1,img.height||1));
           var c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
           var ctx=c.getContext("2d");ctx.drawImage(img,0,0,c.width,c.height);
-          var data=c.toDataURL("image/jpeg",.78);
-          if(data.length>600000){c.width=Math.max(1,Math.round(c.width*.75));c.height=Math.max(1,Math.round(c.height*.75));ctx=c.getContext("2d");ctx.drawImage(img,0,0,c.width,c.height);data=c.toDataURL("image/jpeg",.66);}
+          var data=(window.HDMediaOptimizer&&window.HDMediaOptimizer.isEnabled())?window.HDMediaOptimizer.canvasToDataUrl(c):c.toDataURL("image/jpeg",.78);
+          if(data.length>600000){c.width=Math.max(1,Math.round(c.width*.75));c.height=Math.max(1,Math.round(c.height*.75));ctx=c.getContext("2d");ctx.drawImage(img,0,0,c.width,c.height);data=(window.HDMediaOptimizer&&window.HDMediaOptimizer.isEnabled())?window.HDMediaOptimizer.canvasToDataUrl(c):c.toDataURL("image/jpeg",.66);}
           if(data.length>700000){cb("","Фото слишком большое — выберите другое");return;}
           cb(data,"");
         }catch(e){cb("","Не удалось обработать фото");}

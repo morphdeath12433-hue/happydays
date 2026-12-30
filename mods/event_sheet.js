@@ -570,7 +570,7 @@ function compressGuestSelfie(src,cb){
         if(!x){cb(src);return;}
         x.fillStyle="#111827";x.fillRect(0,0,cw,ch);
         x.drawImage(img,0,0,cw,ch);
-        var out=c.toDataURL("image/jpeg",0.84);
+        var out=(window.HDMediaOptimizer&&window.HDMediaOptimizer.isEnabled())?window.HDMediaOptimizer.canvasToDataUrl(c):c.toDataURL("image/jpeg",0.84);
         cb(out&&out.length<str.length?out:src);
       }catch(e){cb(src);}
     };
