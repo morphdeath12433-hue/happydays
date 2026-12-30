@@ -48,6 +48,20 @@ var ONBOARD=[
     ],
     cta:"Открыть модули",
     tab:"modules"
+  },
+  {
+    key:"next_holiday",
+    emoji:"🎉",
+    label:"Следующий праздник",
+    title:"🎉 Запланировать следующий праздник",
+    text:"Не ждите повода — подготовьте следующее приглашение заранее, чтобы гости получили его вовремя.",
+    bullets:[
+      "Продумайте формат, оформление и список гостей заранее.",
+      "Отправьте ссылку гостям и соберите ответы в одном месте.",
+      "Все ваши праздники и сводка останутся под рукой."
+    ],
+    cta:"Запланировать следующий праздник",
+    tab:"create"
   }
 ];
 var GRADS=[
@@ -641,6 +655,15 @@ function buildStories(){
     var seen=!!state.onboardSeen[o.key];
     items.push({kind:"onboard",key:o.key,o:o,unseen:!seen});
   });
+  if(typeof window.hdGetFriendBirthdayStories==="function"){
+    try{
+      var _bdays=window.hdGetFriendBirthdayStories();
+      if(Array.isArray(_bdays))_bdays.forEach(function(o){
+        var _seen=!!state.onboardSeen[o.key];
+        items.push({kind:"onboard",key:o.key,o:o,unseen:!_seen});
+      });
+    }catch(e){}
+  }
   items.forEach(function(it,i){it._ord=i;});
   items.sort(function(a,b){
     var ua=a.unseen?0:1,ub=b.unseen?0:1;
@@ -931,6 +954,9 @@ function openStoriesSheet(key){
   buildSheet();
   var item=null;
   for(var i=0;i<ONBOARD.length;i++){if(ONBOARD[i].key===key){item=ONBOARD[i];break;}}
+  if(!item&&typeof window.hdGetFriendBirthdayStories==="function"){
+    try{var _dyn=window.hdGetFriendBirthdayStories();if(Array.isArray(_dyn))for(var j=0;j<_dyn.length;j++){if(_dyn[j].key===key){item=_dyn[j];break;}}}catch(e){}
+  }
   if(!item)return;
   state.sheetKey=key;
   var body=sheetEl.querySelector("#hdStoriesSheetBody");
@@ -1531,6 +1557,7 @@ function init(){
     syncHeader(false);
   },2500);
 }
+document.addEventListener("hd-friend-birthdays-changed",function(){try{state.onboardSeen=getSeenOnboard();renderTrack();}catch(e){}});
 window.hdStoriesHeader={
   refresh:function(){lastPillSig="";refreshEvents(true);syncHeader(true);},
   refreshPill:function(){lastPillSig="";updatePill();},
