@@ -1,12 +1,12 @@
 {
-  "version": "0.0168",
-  "versionCode": 159,
+  "version": "0.0169",
+  "versionCode": 160,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0168/happydays-0.0168.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0168",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0169/happydays-0.0169.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0169",
   "notes": {
     "fix": [
-      "Требуемый путь пальца для раскрытия и сворачивания шапки увеличен в 3 раза, чтобы исключить случайные срабатывания"
+      "Требуемый путь пальца для раскрытия и сворачивания шапки уменьшен в 1.5 раза (итоговое увеличение от исходного — в 2 раза)"
     ],
     "changes": [],
     "added": []
