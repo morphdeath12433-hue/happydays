@@ -1,15 +1,15 @@
 {
-  "version": "0.0170",
-  "versionCode": 161,
+  "version": "0.0171",
+  "versionCode": 162,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0170/happydays-0.0170.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0170",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0171/happydays-0.0171.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0171",
   "notes": {
-    "fix": [
-      "Устранено дублирование одного праздника в «Ближайших событиях» и «Сводке организатора» на главной",
-      "Удалённый в профиле праздник теперь исчезает из раздела «Я организую» и не возвращается после обновления"
+    "fix": [],
+    "changes": [
+      "Подложка нижней капсулы меню теперь начинается с середины капсулы",
+      "В профиле у праздников появилось меню из трёх точек: Изменить, Шаблон, Удалить"
     ],
-    "changes": [],
     "added": []
   },
   "history": []
