@@ -1,13 +1,14 @@
 {
-  "version": "0.0166",
-  "versionCode": 157,
+  "version": "0.0167",
+  "versionCode": 158,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0166/happydays-0.0166.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0166",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0167/happydays-0.0167.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0167",
   "notes": {
     "fix": [
-      "Текст, уезжающий вправо при раскрытии шапки, теперь движется напротив самой нижней сторис лесенки, а крупный заголовок закреплён у левого края",
-      "Протяжка вниз при раскрытой шапке открывает первый онбординг-сторис ленты вместо сводки события; «Моя история» как кнопка публикации пропускается"
+      "Мини-сторисы лесенки увеличиваются при протягивании шапки вниз (не более чем на 50%) и уменьшаются при закрытии",
+      "При начале сворачивания шапки крупные сторисы сразу скрываются и показывается лесенка",
+      "Время жизни сторис ограничено 24 часами"
     ],
     "changes": [],
     "added": []
