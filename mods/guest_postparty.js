@@ -52,7 +52,7 @@ function applyPrivacy(){
   for(var i=0;i<rows.length;i++){
     var v=rows[i],txt=String(v.textContent||"").trim(),k=v.parentElement&&v.parentElement.querySelector(".info-k");
     var kn=k?String(k.textContent||"").trim().toLowerCase():"";
-    if((kn==="адрес"||kn==="место")&&/^Скрыт до ответа/.test(txt)){
+    if((kn==="адрес"||kn==="место"||kn==="время")&&/^Скрыт до ответа/.test(txt)){
       var want="Скрыт до ответа «"+label+"»";
       if(txt!==want)v.textContent=want;
     }

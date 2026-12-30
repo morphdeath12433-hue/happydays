@@ -1,14 +1,17 @@
 {
-  "version": "0.0174",
-  "versionCode": 165,
+  "version": "0.0175",
+  "versionCode": 166,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0174/happydays-0.0174.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0174",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0175/happydays-0.0175.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0175",
   "notes": {
     "fix": [
-      "Кнопка трёх точек в профиле теперь открывает меню действий и больше не запускает сводку"
+      "Скрытые адрес, время, вишлист и список гостей больше не попадают в сеть до ответа гостя",
+      "После ответа «Да» скрытые данные приглашения подгружаются с сервера"
     ],
-    "changes": [],
+    "changes": [
+      "Гость получает приглашение только через серверную RPC-функцию с проверкой гостевого токена"
+    ],
     "added": []
   },
   "history": []
