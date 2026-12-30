@@ -1,12 +1,12 @@
 {
-  "version": "0.0173",
-  "versionCode": 164,
+  "version": "0.0174",
+  "versionCode": 165,
   "publishedAt": "2026-12-30",
-  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0173/happydays-0.0173.apk",
-  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0173",
+  "apkUrl": "https://github.com/morphdeath12433-hue/happydays/releases/download/v0.0174/happydays-0.0174.apk",
+  "releaseUrl": "https://github.com/morphdeath12433-hue/happydays/releases/tag/v0.0174",
   "notes": {
     "fix": [
-      "Три точки действий у праздника в профиле стали вертикальными и теперь открывают меню, а не сводку"
+      "Кнопка трёх точек в профиле теперь открывает меню действий и больше не запускает сводку"
     ],
     "changes": [],
     "added": []

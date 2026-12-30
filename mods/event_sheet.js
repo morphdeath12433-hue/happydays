@@ -534,7 +534,7 @@ function onDocClick(e){
     if(img&&img.src){stopClick(e);openSelfieLightbox(img.src);return;}
   }
   if(target.closest("#hdEventSheetOverlay")||target.closest("#hdSelfieLightbox"))return;
-  if(target.closest("[data-hd-prof-template],[data-hd-prof-delete]"))return;
+  if(target.closest("[data-hd-prof-menu-trigger],[data-hd-prof-menu-popup],[data-hd-prof-menu-action],[data-hd-prof-template],[data-hd-prof-delete]"))return;
   var tile=target.closest(".hd-home-eventtile,.hd-home-summary-card,[data-hd-prof-event],[data-t=\"open-dash\"],[data-t=\"hd-open-invite\"]");
   if(!tile)return;
   var slug=tile.getAttribute("data-slug")||"";
