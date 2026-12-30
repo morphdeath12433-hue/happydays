@@ -12,8 +12,8 @@
     preferredCurrency: "",
     ppp: {
       RUB: { currency: "RUB", rate: 1, locale: "ru-RU", name: "Россия", digits: 0 },
-      USD: { currency: "USD", rate: 0.034, locale: "en-US", name: "International (USD)", digits: 2 },
-      EUR: { currency: "EUR", rate: 0.031, locale: "de-DE", name: "International (EUR)", digits: 2 },
+USD: { currency: "USD", rate: 0.024, locale: "en-US", name: "International (USD)", digits: 2 },
+    EUR: { currency: "EUR", rate: 0.021, locale: "de-DE", name: "International (EUR)", digits: 2 },
       GBP: { currency: "GBP", rate: 0.028, locale: "en-GB", name: "United Kingdom", digits: 2 },
       KZT: { currency: "KZT", rate: 4.6, locale: "ru-KZ", name: "Казахстан", digits: 0 },
       BYN: { currency: "BYN", rate: 0.098, locale: "ru-BY", name: "Беларусь", digits: 2 },
