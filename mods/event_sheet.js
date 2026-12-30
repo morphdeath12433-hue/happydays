@@ -258,9 +258,9 @@ function openInvite(ev){
   var slug=String(ev.slug||ev.id||"").trim();
   if(!slug)return;
   if(typeof window.hdOpenReceivedInvite==="function"){window.hdOpenReceivedInvite(slug,ev.guest||"",ev.code||"");return;}
-  var url=location.pathname+"?id="+encodeURIComponent(slug);
-  if(ev.code)url+="&g="+encodeURIComponent(ev.code);
-  else if(ev.guest)url+="&guest="+encodeURIComponent(ev.guest);
+  var url="/invite/"+encodeURIComponent(slug);
+  if(ev.code)url+="?g="+encodeURIComponent(ev.code);
+  else if(ev.guest)url+="?guest="+encodeURIComponent(ev.guest);
   location.href=url;
 }
 function openEventSheet(slug,opts){

@@ -201,9 +201,10 @@ function rememberReceivedInvite(inv){
 function openReceivedInvite(slug,guest,code){
   slug=String(slug||"").trim();
   if(!slug)return false;
-  var url=location.pathname+"?id="+encodeURIComponent(slug);
-  if(code)url+="&g="+encodeURIComponent(code);
-  else if(guest)url+="&guest="+encodeURIComponent(guest);
+  if(window.hdGuestRouter&&typeof window.hdGuestRouter.open==="function"){try{if(window.hdGuestRouter.open(slug,guest,code))return true;}catch(e){}}
+  var url="/invite/"+encodeURIComponent(slug);
+  if(code)url+="?g="+encodeURIComponent(code);
+  else if(guest)url+="?guest="+encodeURIComponent(guest);
   location.href=url;
   return true;
 }
