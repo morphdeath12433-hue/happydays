@@ -31,7 +31,7 @@ function icon(name,size,cls){
   return '<svg class="'+(cls||"hd-ph-ico")+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(PATHS[name]||PATHS.file)+'</svg>';
 }
 function moreDotsIcon(){
-  return '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+  return '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
 }
 function esc(v){
   return String(v==null?"":v).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});
@@ -222,7 +222,7 @@ function itemHtml(ev,invited){
       '</button>';
   }
   return '<div class="hd-prof-own-row">'+
-    '<div class="hd-prof-item hd-prof-own-card" role="button" tabindex="0" data-t="open-dash" data-hd-prof-event="1" data-slug="'+esc(slug)+'">'+
+    '<div class="hd-prof-item hd-prof-own-card" role="button" tabindex="0" data-hd-prof-event="1" data-slug="'+esc(slug)+'">'+
       '<span class="hd-prof-item-date">'+esc(fmtDate(ev.date))+'</span>'+
       '<span class="hd-prof-item-body"><span class="hd-prof-item-title">'+esc(ev.title||"Праздник")+'</span><span class="hd-prof-item-sub">Вы организатор</span></span>'+
       '<span class="hd-prof-own-actions">'+
@@ -564,14 +564,22 @@ function onClick(e){
   var invBtn=target.closest("[data-hd-prof-open-invite]");
   if(evBtn||invBtn){
     var node=evBtn||invBtn;
+    var invited=node.getAttribute("data-invited")==="1"||!!node.getAttribute("data-hd-prof-open-invite");
+    var slug=node.getAttribute("data-slug")||"";
     if(window.HD_ACTIVE_MODS&&window.HD_ACTIVE_MODS.event_sheet!==false&&typeof window.hdOpenEventSheet==="function"){
-      var invited=node.getAttribute("data-invited")==="1"||!!node.getAttribute("data-hd-prof-open-invite");
-      var opened=window.hdOpenEventSheet(node.getAttribute("data-slug"),{invited:invited,guest:node.getAttribute("data-guest")||"",code:node.getAttribute("data-code")||""});
+      var opened=window.hdOpenEventSheet(slug,{invited:invited,guest:node.getAttribute("data-guest")||"",code:node.getAttribute("data-code")||""});
       if(opened!==false){stopClick(e);return;}
     }
-    if(invBtn){
+    if(invited){
       stopClick(e);
-      openReceivedInvite(invBtn.getAttribute("data-slug"),invBtn.getAttribute("data-guest"),invBtn.getAttribute("data-code"));
+      openReceivedInvite(slug,node.getAttribute("data-guest"),node.getAttribute("data-code"));
+      return;
+    }
+    if(evBtn&&slug){
+      stopClick(e);
+      try{window.activeDashboardEventId=slug;}catch(_){}
+      if(typeof window.hdTestGo==="function")window.hdTestGo("dashboard");
+      return;
     }
   }
 }
