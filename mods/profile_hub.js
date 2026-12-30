@@ -169,7 +169,7 @@ function receivedEvents(){
   arr.forEach(function(ev){
     if(!ev)return;
     var slug=String(ev.slug||ev.id||"").trim();
-    if(!slug||seen[slug]||ownSet[slug])return;
+    if(!slug||seen[slug]||ownSet[slug]||!Number(ev.verifiedAt))return;
     seen[slug]=1;
     out.push({id:slug,slug:slug,title:String(ev.title||"Праздник").trim()||"Праздник",date:String(ev.date||"").trim(),guest:String(ev.guest||"").trim(),code:String(ev.code||"").trim(),receivedAt:Number(ev.receivedAt)||0});
   });
@@ -181,7 +181,7 @@ function rememberReceivedInvite(inv){
   if(!slug)return false;
   var arr=readJson(RECEIVED_KEY,[]);
   if(!Array.isArray(arr))arr=[];
-  var entry={slug:slug,title:String(inv.title||inv.badge||"Праздник").trim()||"Праздник",date:String(inv.date||inv.event_date||"").trim(),guest:String(inv.guest||inv.guest_name||window.hdGuestName||"").trim(),code:String(inv.code||inv.guest_code||window.hdGuestCode||"").trim(),receivedAt:Date.now()};
+  var entry={slug:slug,title:String(inv.title||inv.badge||"Праздник").trim()||"Праздник",date:String(inv.date||inv.event_date||"").trim(),guest:String(inv.guest||inv.guest_name||window.hdGuestName||"").trim(),code:String(inv.code||inv.guest_code||window.hdGuestCode||"").trim(),receivedAt:Date.now(),verifiedAt:Date.now()};
   var idx=-1;
   for(var i=0;i<arr.length;i++){if(arr[i]&&String(arr[i].slug||arr[i].id||"")===slug){idx=i;break;}}
   if(idx>=0){
@@ -237,13 +237,28 @@ function validateReceivedInvites(force){
     (function(entry){
       var slug=String(entry&&(entry.slug||entry.id)||"").trim();
       if(!slug){if(--pending<=0)finish();return;}
-      Promise.resolve(window.hdRpc("hd_get_invitation",{p_slug:slug,p_guest:String(entry.code||"").trim()||null})).then(function(r){
+      var timeout=new Promise(function(_,reject){setTimeout(function(){reject(new Error("TIMEOUT"));},8000);});
+      Promise.race([Promise.resolve(window.hdRpc("hd_get_invitation",{p_slug:slug,p_guest:String(entry.code||"").trim()||null})),timeout]).then(function(r){
+        var cur=readJson(RECEIVED_KEY,[]);
+        if(!Array.isArray(cur))return;
         var missing=r&&(r.status===404||(r.ok&&!r.data)||(r.data&&r.data.ok===false&&r.data.error==="NOT_FOUND"));
         if(missing){
-          var cur=readJson(RECEIVED_KEY,[]);
-          if(Array.isArray(cur)){
-            var next=cur.filter(function(x){return String(x&&(x.slug||x.id)||"").trim()!==slug;});
-            if(next.length!==cur.length){writeJson(RECEIVED_KEY,next);changed=true;}
+          var next=cur.filter(function(x){return String(x&&(x.slug||x.id)||"").trim()!==slug;});
+          if(next.length!==cur.length){writeJson(RECEIVED_KEY,next);changed=true;}
+          return;
+        }
+        if(r&&r.ok&&r.data&&typeof r.data==="object"){
+          var d=r.data,idx=-1;
+          for(var i=0;i<cur.length;i++){if(String(cur[i]&&(cur[i].slug||cur[i].id)||"").trim()===slug){idx=i;break;}}
+          if(idx>=0){
+            var e=cur[idx];
+            if(!Number(e.verifiedAt)||e.title!==((d.title||d.badge||e.title)||"")||e.date!==((d.event_date||e.date)||"")){
+              var upd=Object.assign({},e,{verifiedAt:Number(e.verifiedAt)||Date.now()});
+              if(d.title||d.badge)upd.title=String(d.title||d.badge).trim()||upd.title;
+              if(d.event_date)upd.date=String(d.event_date).trim();
+              if(d.guest_name&&!upd.guest)upd.guest=String(d.guest_name).trim();
+              cur[idx]=upd;writeJson(RECEIVED_KEY,cur);changed=true;
+            }
           }
         }
       }).catch(function(){}).then(function(){if(--pending<=0)finish();});
@@ -632,7 +647,6 @@ function start(){
   if(started)return;
   started=true;
   window.HD_ACTIVE_MODS.profile_hub=!0;
-  setTimeout(function(){try{validateReceivedInvites(true);}catch(e){}},900);
   textRestore.clear();
   emojiRestore.length=0;
   rowRestore.length=0;
@@ -667,6 +681,14 @@ window.hdProfileHub={
   refresh:schedule,
   openInvited:function(){switchTab("invited");schedule();}
 };
+(function autoValidateInvites(n){
+  setTimeout(function(){
+    try{
+      if(typeof window.hdRpc==="function"){validateReceivedInvites(true);}
+      else if(n<25){autoValidateInvites(n+1);}
+    }catch(e){if(n<25)autoValidateInvites(n+1);}
+  },n?800:400);
+})(0);
 if(window.HD&&typeof HD.registerModule==="function"){
   HD.registerModule("profile_hub",{enabled:ENABLED,init:start,dispose:stop});
 }else{
