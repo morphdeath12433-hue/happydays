@@ -61,15 +61,16 @@
       ".hd-appr-wait-text{margin:0 auto;max-width:330px;font-size:14px;line-height:1.5;color:rgba(226,232,240,.86)}"+
       ".hd-appr-wait-guest{margin-top:14px;font-size:12px;font-weight:700;color:rgba(196,181,253,.9)}"+
       ".hd-appr-wait-sub{margin-top:8px;font-size:11px;line-height:1.4;color:rgba(148,163,184,.78)}"+
-      ".hd-appr-hourglass{width:96px;height:112px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}"+
-      ".hd-appr-hourglass svg{display:block;width:90px;height:106px;overflow:visible}"+
-      ".hd-appr-sand-top{transform-origin:50px 56px;animation:hdApprSandDown 2.6s ease-in-out infinite}"+
-      ".hd-appr-sand-bottom{transform-origin:50px 100px;animation:hdApprSandUp 2.6s ease-in-out infinite}"+
-      ".hd-appr-sand-stream{transform-origin:50px 58px;animation:hdApprSandFall 2.6s linear infinite}"+
+      ".hd-appr-hourglass{width:96px;height:112px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;perspective:420px}"+
+      ".hd-appr-hourglass svg{display:block;width:90px;height:106px;overflow:visible;transform-origin:50px 60px;animation:hdApprFlip 6s ease-in-out infinite}"+
+      ".hd-appr-sand-top{transform-origin:50px 56px;animation:hdApprSandDown 6s ease-in-out infinite}"+
+      ".hd-appr-sand-bottom{transform-origin:50px 100px;animation:hdApprSandUp 6s ease-in-out infinite}"+
+      ".hd-appr-sand-stream{transform-origin:50px 58px;animation:hdApprSandFall 6s linear infinite}"+
       ".hd-appr-clock-ring{transform-origin:50px 60px;animation:hdApprSpin 9s linear infinite}"+
-      "@keyframes hdApprSandDown{0%,12%{transform:scaleY(1);opacity:1}70%,100%{transform:scaleY(.12);opacity:.35}}"+
-      "@keyframes hdApprSandUp{0%,20%{transform:scaleY(.14);opacity:.35}75%,100%{transform:scaleY(1);opacity:1}}"+
-      "@keyframes hdApprSandFall{0%{transform:scaleY(.1);opacity:.2}30%{opacity:1}100%{transform:scaleY(1);opacity:.2}}"+
+      "@keyframes hdApprFlip{0%,42%{transform:rotate(0deg)}50%,88%{transform:rotate(180deg)}97%,100%{transform:rotate(360deg)}}"+
+      "@keyframes hdApprSandDown{0%{transform:scaleY(1);opacity:1}38%,45%{transform:scaleY(.12);opacity:.35}50%,100%{transform:scaleY(.12);opacity:.35}}"+
+      "@keyframes hdApprSandUp{0%,45%{transform:scaleY(.14);opacity:.35}55%,88%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:1}}"+
+      "@keyframes hdApprSandFall{0%{transform:scaleY(.1);opacity:.2}20%{opacity:1}40%,100%{transform:scaleY(1);opacity:.2}}"+
       "@keyframes hdApprSpin{to{transform:rotate(360deg)}}"+
       "@media (prefers-reduced-motion: reduce){.hd-appr-sand-top,.hd-appr-sand-bottom,.hd-appr-sand-stream,.hd-appr-clock-ring{animation:none!important}}"+
       /* Организатор: блок заявок в сводке */
@@ -90,7 +91,8 @@
       "body.hd-dark .hd-appr-org-head,body.dark .hd-appr-org-head,body.hd-dark .hd-appr-org-name,body.dark .hd-appr-org-name{color:#f1f5f9}"+
       "body.hd-dark .hd-appr-org-count,body.dark .hd-appr-org-count{color:#c4b5fd;background:rgba(139,92,246,.22)}"+
       "body.hd-dark .hd-appr-org-comment,body.dark .hd-appr-org-comment{color:#cbd5e1}"+
-      "body.hd-dark .hd-appr-org-time,body.dark .hd-appr-org-time{color:#94a3b8}";
+      "body.hd-dark .hd-appr-org-time,body.dark .hd-appr-org-time{color:#94a3b8}"+
+      ".hd-appr-used-icon{width:64px;height:64px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}";
     document.head.appendChild(st);
   }
 
@@ -180,7 +182,7 @@
       if(name.length>60){showError("Имя слишком длинное.");return;}
       if(typeof window.hdRpc!=="function"){showError("Нет соединения с сервером. Попробуйте ещё раз.");return;}
       showError("");busy=true;if(btn){btn.disabled=true;btn.textContent="Отправляем...";}
-      Promise.resolve(window.hdRpc("hd_guest_rsvp",{p_slug:state.slug,p_guest:name,p_status:"accepted",p_payload:{comment:comment,approval_request:true}})).then(function(r){
+      Promise.resolve(window.hdRpc("hd_guest_rsvp",{p_slug:state.slug,p_guest:name,p_status:"accepted",p_payload:{comment:comment,approval_request:true,guest_code:CODE||undefined}})).then(function(r){
         busy=false;
         var d=r&&r.ok?r.data:null;
         if(!d||!d.ok){
@@ -192,7 +194,7 @@
         if(d.guest_token){
           state.responseId=String(d.guest_token);
           state.token=String(d.guest_token);
-          try{window.hdGuestToken=state.token;if(typeof window.hdStoreGuestToken==="function")window.hdStoreGuestToken(state.slug,state.token);}catch(e){}
+          try{window.hdGuestToken=state.token;if(typeof window.hdStoreGuestToken==="function")window.hdStoreGuestToken(state.slug,state.token,state.code||CODE||"");}catch(e){}
         }
         if(d.status==="accepted"){checkApproval(true);return;}
         if(d.status==="declined"){state.status="declined";renderForm(ov,true);return;}
@@ -232,7 +234,7 @@
     },2500);
   }
   function startRealtime(){
-    stopRealtime();
+    if(ws){try{ws.onopen=ws.onmessage=ws.onclose=ws.onerror=null;ws.close();}catch(e){}ws=null;}
     startPolling();
     if(!state||!state.inviteId)return;
     var cloud=window.HD_CLOUD||{};
@@ -389,7 +391,7 @@
     try{
       if(!data)return false;
       var required=!!(data.approval_required||data.guest_approval);
-      if(!required||data.approval_state==="approved")return false;
+      if(data.named_invite||!required||data.approval_state==="approved")return false;
       SLUG=String(opts.slug||data.slug||new URLSearchParams(location.search).get("id")||"").trim();
       GUEST=trim(opts.guest||data.guest_name||"");
       CODE=trim(opts.code||data.code||"");
@@ -409,6 +411,25 @@
     }catch(e){return false;}
   }
   window.hdGuestApprovalGate=guestApprovalGate;
+  function guestLinkUsedGate(data,opts){
+    try{
+      if(!data||!data.link_used)return false;
+      injectCss();
+      var ov=ensureOverlay();
+      var who=trim(data.guest_name||(opts&&opts.guest)||"");
+      ov.innerHTML='<div class="hd-appr-card">'+coverHtml(data)+
+        '<div class="hd-appr-wait">'+
+        '<div class="hd-appr-used-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>'+
+        '<h2>Ссылка уже использована</h2>'+
+        '<p class="hd-appr-wait-text">'+(who?'Гость '+esc(who)+' уже зарегистрировался по этой именной ссылке.':'По этой именной ссылке уже зарегистрировались.')+' Регистрация по ней больше недоступна.</p>'+
+        '<div class="hd-appr-wait-sub">Если это вы и хотите открыть приглашение снова — откройте ссылку в том же браузере, где регистрировались.</div>'+
+        '</div></div>';
+      applyCover(ov,data);
+      document.documentElement.classList.add("hd-approval-gate-open");
+      return true;
+    }catch(e){return false;}
+  }
+  window.hdGuestLinkUsedGate=guestLinkUsedGate;
   window.hdSaveGuestApproval=function(slug,enabled){
     if(typeof window.hdRpc!=="function"||!slug)return Promise.resolve({ok:false});
     return Promise.resolve(window.hdRpc("hd_set_guest_approval",{p_slug:slug,p_enabled:!!enabled}));
