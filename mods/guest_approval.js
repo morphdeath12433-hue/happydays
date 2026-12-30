@@ -92,7 +92,8 @@
       "body.hd-dark .hd-appr-org-count,body.dark .hd-appr-org-count{color:#c4b5fd;background:rgba(139,92,246,.22)}"+
       "body.hd-dark .hd-appr-org-comment,body.dark .hd-appr-org-comment{color:#cbd5e1}"+
       "body.hd-dark .hd-appr-org-time,body.dark .hd-appr-org-time{color:#94a3b8}"+
-      ".hd-appr-used-icon{width:64px;height:64px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}";
+      ".hd-appr-used-icon{width:64px;height:64px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}"+
+      ".hd-appr-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}";
     document.head.appendChild(st);
   }
 
@@ -167,27 +168,31 @@
       (declined?'<div class="hd-appr-note">Предыдущая заявка отклонена. Можно подать заявку снова.</div>':'')+
       '<p class="hd-appr-lead">Вход по одобрению организатора. Подробности праздника откроются после подтверждения вашей заявки.</p>'+
       '<form id="hdApprovalForm" novalidate>'+
+      '<input id="hdApprovalHp" name="website" type="text" class="hd-appr-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
       '<div class="hd-appr-field"><label for="hdApprovalName">Твоё имя</label><input id="hdApprovalName" class="hd-appr-input" type="text" maxlength="60" autocomplete="name" placeholder="Как тебя подписать?" value="'+esc(state.guestName||"")+'"></div>'+
       '<div class="hd-appr-field"><label for="hdApprovalComment">Комментарий <span class="hd-appr-opt">необязательно</span></label><textarea id="hdApprovalComment" class="hd-appr-input" maxlength="300" rows="3" placeholder="Пара слов организатору">'+esc(state.comment||"")+'</textarea></div>'+
       '<div id="hdApprovalError" class="hd-appr-error" role="alert" hidden></div>'+
       '<button type="submit" id="hdApprovalSubmit" class="hd-appr-btn">Подать заявку на участие</button>'+
       '</form></div></div>';
     applyCover(ov,state.data);
-    var form=$("hdApprovalForm"), btn=$("hdApprovalSubmit"), nameEl=$("hdApprovalName"), commentEl=$("hdApprovalComment");
+    var form=$("hdApprovalForm"), btn=$("hdApprovalSubmit"), nameEl=$("hdApprovalName"), commentEl=$("hdApprovalComment"), hpEl=$("hdApprovalHp");
     if(form)form.addEventListener("submit",function(ev){
       ev.preventDefault();
       if(busy)return;
-      var name=trim(nameEl&&nameEl.value), comment=trim(commentEl&&commentEl.value);
+      var name=trim(nameEl&&nameEl.value), comment=trim(commentEl&&commentEl.value), hp=trim(hpEl&&hpEl.value);
       if(!name||/^гость(\s*#\d+)?$/i.test(name)){showError("Впиши своё имя, чтобы подать заявку.");try{nameEl&&nameEl.focus();}catch(e){}return;}
       if(name.length>60){showError("Имя слишком длинное.");return;}
+      if(hp||(window.hdBotGuard&&window.hdBotGuard.shouldRejectSubmit&&window.hdBotGuard.shouldRejectSubmit())){showError("Не удалось отправить заявку. Обновите страницу и попробуйте ещё раз.");return;}
+      if(/(https?:\/\/|www\.|t\.me|@)/i.test(name)||/(https?:\/\/|www\.|t\.me|@)/i.test(comment)){showError("Ссылки и @ в имени или комментарии запрещены.");return;}
       if(typeof window.hdRpc!=="function"){showError("Нет соединения с сервером. Попробуйте ещё раз.");return;}
       showError("");busy=true;if(btn){btn.disabled=true;btn.textContent="Отправляем...";}
-      Promise.resolve(window.hdRpc("hd_guest_rsvp",{p_slug:state.slug,p_guest:name,p_status:"accepted",p_payload:{comment:comment,approval_request:true,guest_code:CODE||undefined}})).then(function(r){
+      Promise.resolve(window.hdRpc("hd_guest_rsvp",{p_slug:state.slug,p_guest:name,p_status:"accepted",p_payload:{comment:comment,approval_request:true,guest_code:CODE||undefined,hp:hp}})).then(function(r){
         busy=false;
         var d=r&&r.ok?r.data:null;
         if(!d||!d.ok){
           if(btn){btn.disabled=false;btn.textContent="Подать заявку на участие";}
-          showError(d&&d.error==="NOT_FOUND"?"Приглашение не найдено.":"Не удалось подать заявку. Проверьте соединение и попробуйте ещё раз.");
+          var er=d&&d.error;
+          showError(er==="NOT_FOUND"?"Приглашение не найдено.":er==="LINK_NOT_ALLOWED"?"Ссылки и @ в имени или комментарии запрещены.":er==="RATE_LIMITED"?"Слишком много заявок. Попробуйте позже.":er==="EVENT_FULL"?"Свободные места закончились.":er==="SPAM_DETECTED"?"Не удалось отправить заявку. Обновите страницу.":"Не удалось подать заявку. Проверьте соединение и попробуйте ещё раз.");
           return;
         }
         state.guestName=name;state.comment=comment;
