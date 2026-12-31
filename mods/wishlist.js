@@ -26,7 +26,7 @@ window.HD_ACTIVE_MODS.wishlist=!0;
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function text(v,max){return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max||80);}
   function normKey(v){return String(v==null?"":v).toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/gi," ").trim();}
-  function cleanPhoto(v){v=String(v==null?"":v);return /^data:image\//i.test(v)&&v.length<=700000?v:"";}
+  function cleanPhoto(v){v=String(v==null?"":v);return ((/^data:image\//i.test(v)&&v.length<=700000)||/^https:\/\/s3\.ru1\.storage\.beget\.cloud\/4ac5bef815f5-hd\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/wishlist\/[A-Za-z0-9_.-]{1,120}$/i.test(v))?v:"";}
   function readMarket(input){
     var raw=String(input==null?"":input).trim();
     if(!raw)return {empty:true,url:"",name:"",host:""};
@@ -405,6 +405,7 @@ window.HD_ACTIVE_MODS.wishlist=!0;
     if(!editor)return;
     ensureOrganizer();
     var titleEl=editor.querySelector("[data-hd-wl-title]"),linkEl=editor.querySelector("[data-hd-wl-link]"),err=editor.querySelector("[data-hd-wl-err]");
+    if(editor.__hdWlUploading){showErr(err,"Фото ещё загружается — подождите секунду");return;}
     var title=text(titleEl?titleEl.value:"",80),rawLink=linkEl?linkEl.value.trim():"";
     var m=readMarket(rawLink);
     if(rawLink&&m.bad){showErr(err,"Ссылка удалена: разрешены только проверенные маркетплейсы ("+MARKET_HINT+").");if(linkEl){linkEl.value="";try{linkEl.focus();}catch(e){}}return;}
@@ -524,7 +525,7 @@ window.HD_ACTIVE_MODS.wishlist=!0;
     if(t.id==="chkWishlist"){window.renderAllWishlistViews();return;}
     if(t.matches&&t.matches("[data-hd-wl-photo]")){
       var ed=t.closest("[data-hd-wl-editor]"),f=t.files&&t.files[0];
-      readPhotoFile(f,function(data,err){setEditorPhoto(ed,data,f&&f.name,err);});
+      readPhotoFile(f,function(data,err){if(err){setEditorPhoto(ed,"",f&&f.name,err);return;}if(ed)ed.__hdWlUploading=1;setEditorPhoto(ed,"",f&&f.name,"");window.hdUploadDataUrl(data,"wishlist","gift").then(function(url){if(ed)ed.__hdWlUploading=0;if(!url){setEditorPhoto(ed,"",f&&f.name,"Не удалось загрузить фото в облако");return;}setEditorPhoto(ed,url,f&&f.name,"");},function(){if(ed)ed.__hdWlUploading=0;setEditorPhoto(ed,"",f&&f.name,"Не удалось загрузить фото в облако");});});
       return;
     }
     if(t.matches&&t.matches("[data-hd-wl-custom-photo]")){

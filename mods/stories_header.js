@@ -1228,21 +1228,26 @@ function saveMomentData(dataUrl,isVideo,name,ev){
   try{
     var uuidRe=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     if(ev.rawId&&uuidRe.test(ev.rawId)&&window.HD_CLOUD&&window.HD_CLOUD.url&&typeof window.HD_CLOUD.headers==="function"){
-      fetch(window.HD_CLOUD.url+"/rest/v1/event_album_media",{
-        method:"POST",
-        headers:window.HD_CLOUD.headers({Prefer:"return=minimal"}),
-        body:JSON.stringify({
-          id:item.id,
-          invitation_id:ev.rawId,
-          event_slug:key,
-          author:author,
-          media_type:isVideo?"video":"image",
-          name:item.name,
-          data_url:dataUrl,
-          thumb_url:null,
-          created_at:now,
-          expire_ts:expireTs
-        })
+      var _hdCtx={albumSlug:key,albumInvitationId:ev.rawId};
+      var _hdUp=(typeof window.hdUploadDataUrl==="function")?window.hdUploadDataUrl(dataUrl,"album",item.name,_hdCtx):Promise.resolve("");
+      _hdUp.then(function(mediaUrl){
+        if(!mediaUrl)return;
+        return fetch(window.HD_CLOUD.url+"/rest/v1/event_album_media",{
+          method:"POST",
+          headers:window.HD_CLOUD.headers({Prefer:"return=minimal"}),
+          body:JSON.stringify({
+            id:item.id,
+            invitation_id:ev.rawId,
+            event_slug:key,
+            author:author,
+            media_type:isVideo?"video":"image",
+            name:item.name,
+            data_url:mediaUrl,
+            thumb_url:null,
+            created_at:now,
+            expire_ts:expireTs
+          })
+        });
       }).catch(function(){});
     }
   }catch(e){}
