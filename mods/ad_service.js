@@ -91,9 +91,58 @@ function renderBanner(containerId){
   }
 }
 
+/*
+ * SSV-показ рекламы для VIP 0 (Server-Side Verification).
+ * 1) Сервер выдаёт одноразовый nonce (hd_ad_start) и возвращает ssv_url.
+ * 2) Провайдер показывает rewarded-рекламу, передавая ssvCustomData = nonce (рекламная сеть вернёт его в SSV-callback).
+ * 3) Клиент опрашивает hd_ad_status, пока edge-функция hd-ad-ssv не зафиксирует криптографически подтверждённый показ.
+ * Провайдер должен реализовать window.AdServiceProvider.showRewarded({placement, ssvCustomData, ssvUrl}).
+ */
+function runSsv(placement){
+  placement = String(placement == null ? "" : placement).trim() || "event_publish";
+  return new Promise(function(resolve){
+    if(typeof window.hdRpc !== "function"){ resolve({ok:false, reason:"no_rpc"}); return; }
+    function poll(id){
+      var attempts = 0;
+      (function next(){
+        attempts++;
+        Promise.resolve(window.hdRpc("hd_ad_status", {p_id: id})).then(function(r){
+          var d = r && r.data;
+          if(d && d.ok === true){
+            if(d.status === "verified"){ resolve({ok:true, id:id, status:"verified"}); return; }
+            if(d.status === "expired" || d.status === "rejected"){ resolve({ok:false, id:id, reason:d.status}); return; }
+          }
+          if(attempts >= 30){ resolve({ok:false, id:id, reason:"timeout"}); return; }
+          setTimeout(next, 2000);
+        }).catch(function(){
+          if(attempts >= 30){ resolve({ok:false, id:id, reason:"timeout"}); return; }
+          setTimeout(next, 2000);
+        });
+      })();
+    }
+    Promise.resolve(window.hdRpc("hd_ad_start", {p_placement: placement})).then(function(r){
+      var d = r && r.data;
+      if(!d || !r.ok || d.ok !== true || !d.id){ resolve({ok:false, reason:(d && d.error) || "ad_start_failed"}); return; }
+      var provider = getProvider();
+      if(!provider || typeof provider.showRewarded !== "function"){
+        resolve({ok:false, reason:"provider_not_configured", id:d.id, nonce:d.nonce, ssvUrl:d.ssv_url});
+        return;
+      }
+      var shown = null;
+      try{
+        shown = provider.showRewarded({ placement: placement, ssvCustomData: d.nonce, ssvUrl: d.ssv_url });
+      }catch(err){
+        shown = Promise.reject(err);
+      }
+      Promise.resolve(shown).then(function(){ poll(d.id); }, function(){ poll(d.id); });
+    }).catch(function(){ resolve({ok:false, reason:"network"}); });
+  });
+}
+
 window.AdService = {
   showInterstitial: showInterstitial,
   renderBanner: renderBanner,
+  runSsv: runSsv,
   isEnabled: isAdsEnabled
 };
 })();
