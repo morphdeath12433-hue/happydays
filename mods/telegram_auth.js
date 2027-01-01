@@ -61,6 +61,16 @@
       },
       created_at: now,
     };
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^(hd|hdtest)/i.test(k)) localStorage.removeItem(k);
+      });
+    } catch (_e) {}
+    try {
+      Object.keys(sessionStorage).forEach(function (k) {
+        if (/^(hd|hdtest)/i.test(k)) sessionStorage.removeItem(k);
+      });
+    } catch (_e) {}
     try { localStorage.setItem("hd_session_v1", JSON.stringify(session)); } catch (_e) {}
     var gate = document.getElementById("authGate");
     if (gate) gate.style.display = "none";
