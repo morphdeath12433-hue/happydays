@@ -13,7 +13,7 @@
   var state = { category: "question", threadId: null, rows: [], attachments: [], busy: false, poll: null, threads: [] };
 
   function cloud() {
-    return window.HD_CLOUD || { url: "https://ocuxkbaiqtejdoxuydop.supabase.co", key: "sb_publishable_VR_4IZNa83NDoheAH5XGigYrNikNYx", headers: function () { return { apikey: this.key, "Content-Type": "application/json" }; } };
+    return window.HD_CLOUD || { url: "https://ocuxkbaiqtejdoxuydop.supabase.co", key: "sb_publishable_VR_4IZNa83NDoheAH5XGig_YrnikNYx", headers: function () { return { apikey: this.key, "Content-Type": "application/json" }; } };
   }
   function headers() {
     try { return cloud().headers(); } catch (e) { return {}; }
@@ -369,14 +369,22 @@
   window.hdOpenSupport = open;
   window.hdCloseSupport = close;
   window.hdReportContent = function (mediaId, kind, author) {
-    if (!mediaId) return;
-    if (!window.confirm("Пожаловаться на это медиа?")) return;
-    var ctx = context();
-    ctx.page = "album";
-    rpc("hd_support_report_media", { p_media_id: String(mediaId), p_reason: "Жалоба на медиа из альбома (" + (kind || "медиа") + ")", p_context: ctx }).then(function (res) {
-      if (res && res.ok) toast("Жалоба отправлена. Спасибо!");
-      else toast("Не удалось отправить жалобу");
-    }).catch(function () { toast("Нет соединения. Попробуйте ещё раз"); });
+    try {
+      if (!mediaId) return;
+      var ok = true;
+      try { ok = typeof window.confirm === "function" ? window.confirm("Пожаловаться на это медиа?") : true; } catch (e) { ok = true; }
+      if (!ok) return;
+      var ctx = context();
+      ctx.page = "album";
+      ctx.reported_author = String(author || "").slice(0, 80);
+      rpc("hd_support_report_media", { p_media_id: String(mediaId), p_reason: "Жалоба на медиа из альбома (" + (kind || "медиа") + ")", p_context: ctx }).then(function (res) {
+        if (res && res.ok) toast("Жалоба отправлена. Спасибо!");
+        else toast(res && res.error === "NOT_FOUND" ? "Фото уже удалено из альбома" : "Не удалось отправить жалобу");
+      }).catch(function () { toast("Нет соединения. Попробуйте ещё раз"); });
+    } catch (e) {
+      try { window.hdReportError && window.hdReportError("report", String(e && e.message || e)); } catch (e2) {}
+      toast("Не удалось отправить жалобу");
+    }
   };
   window.hdBlockAuthor = function (author) {
     toast("Чтобы заблокировать автора, нажмите «Пожаловаться» на конкретном фото");
