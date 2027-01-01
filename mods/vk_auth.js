@@ -57,6 +57,7 @@
       ".hd-vk-widget iframe{max-width:100%!important;display:block;border:0;}" +
       ".hd-vk-widget .hd-vk-fallback{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:46px!important;border-radius:12px!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;border:1px solid transparent!important;box-sizing:border-box!important;padding:0 18px!important;background:#0077FF!important;color:#fff!important;}" +
       ".hd-vk-widget .hd-vk-native-btn{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:46px!important;border-radius:12px!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;border:1px solid transparent!important;box-sizing:border-box!important;padding:0 18px!important;background:#0077FF!important;color:#fff!important;font-family:inherit!important;}" +
+      ".hd-vk-widget .hd-vk-native-frame{display:block!important;width:100%!important;height:46px!important;border:0!important;border-radius:12px!important;background:transparent!important;}" +
       ".hd-vk-widget .hd-vk-native-ico{width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:flex-start;margin-right:12px;}" +
       ".hd-vk-widget .hd-vk-native-ico svg{width:22px;height:22px;fill:#fff;display:block;}" +
       ".hd-vk-widget .hd-vk-note{font-size:11px;line-height:1.3;color:#6b7280;text-align:center;padding:6px 4px 0;}";
@@ -78,12 +79,13 @@
     container.classList.add("hd-vk-widget");
     container.setAttribute("data-vk-mounted", "native");
     container.innerHTML = "";
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "hd-vk-native-btn";
-    btn.innerHTML = '<span class="hd-vk-native-ico">' + VK_LOGO_SVG() + '</span><span>Войти через VK ID</span>';
-    btn.addEventListener("click", function () { startNativeVK(); });
-    container.appendChild(btn);
+    var frame = document.createElement("iframe");
+    frame.className = "hd-vk-native-frame";
+    frame.title = "Войти через VK ID";
+    frame.setAttribute("allow", "clipboard-write");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    frame.src = "https://app.myhappydays.pro/vk-login.html?embed=1&parentOrigin=" + encodeURIComponent(location.origin) + "&v=20270101z0230";
+    container.appendChild(frame);
   }
 
   function startNativeVK() {
@@ -383,6 +385,26 @@
     }
     toast("Обновите страницу, чтобы войти через VK ID");
   }
+
+  var embedBusy = false;
+  window.addEventListener("message", function (ev) {
+    try {
+      if (!ev || ev.origin !== "https://app.myhappydays.pro") return;
+      var d = ev.data || {};
+      if (!d || d.type !== "hd-vk-token" || !d.access_token) return;
+      if (embedBusy) return;
+      embedBusy = true;
+      loginWithVKToken(String(d.access_token)).then(function () {
+        embedBusy = false;
+        loginBusy = false;
+      }).catch(function (err) {
+        embedBusy = false;
+        loginBusy = false;
+        logWarn("VK embed login error", errText(err));
+        toast("Не удалось войти через VK ID. Попробуйте ещё раз.");
+      });
+    } catch (e) {}
+  });
 
   window.__hdNativeVkSession = function (data) {
     loginBusy = false;

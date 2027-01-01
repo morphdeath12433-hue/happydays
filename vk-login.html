@@ -5,211 +5,189 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Вход через VK ID</title>
 <style>
-  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f8fafc;color:#0f172a}
-  body{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
-  .card{width:100%;max-width:360px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-sizing:border-box;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,.08)}
-  .logo{width:52px;height:52px;border-radius:14px;background:#0077ff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-  .logo svg{width:32px;height:32px;fill:#fff}
-  h1{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:800}
-  p{font-size:13px;line-height:1.45;color:#64748b;margin:0 0 16px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;border:0;border-radius:12px;background:#0077ff;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-sizing:border-box}
-  .btn[disabled]{opacity:.6;cursor:default}
-  .status{font-size:12px;line-height:1.4;color:#475569;margin-top:12px;min-height:17px}
-  .status.err{color:#dc2626}
+  html,body{margin:0;padding:0;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a}
+  body{min-height:100vh;display:block}
+  body.embed{min-height:0;height:46px;overflow:hidden;background:transparent}
+  .stage{width:100%;box-sizing:border-box}
+  body:not(.embed) .stage{max-width:360px;margin:0 auto;padding:24px 16px;text-align:center}
+  body:not(.embed) .card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px 18px;box-shadow:0 12px 32px rgba(15,23,42,.08)}
+  body:not(.embed) h1{font-size:18px;line-height:1.25;margin:0 0 14px;font-weight:800}
+  body:not(.embed) .sub{font-size:13px;color:#64748b;margin:0 0 14px;line-height:1.4}
+  .vk-mount{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center}
+  .vk-mount>div{width:100%!important;max-width:100%!important}
+  .vk-frame-wrap iframe{display:block;border:0;width:100%!important;height:46px!important;border-radius:12px!important}
+  .vk-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;border:0;border-radius:12px;background:#0077ff;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-sizing:border-box;font-family:inherit}
+  .vk-btn svg{width:22px;height:22px;fill:#fff;flex:0 0 22px}
+  .vk-msg{font-size:12px;line-height:1.4;color:#dc2626;margin-top:10px;min-height:0;text-align:center}
+  body.embed .vk-msg{display:none}
   .hidden{display:none!important}
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg></div>
-  <h1>Вход через VK ID</h1>
-  <p id="vkLead">Открываем защищённую страницу VK ID…</p>
-  <button id="vkGo" class="btn hidden" type="button">Продолжить</button>
-  <div id="vkStatus" class="status"></div>
+<div class="stage">
+  <div id="vkCard" class="card">
+    <h1 id="vkTitle">Вход через VK ID</h1>
+    <div id="vkSub" class="sub">Нажмите кнопку, чтобы продолжить</div>
+    <div id="vkMount" class="vk-mount"></div>
+    <div id="vkMsg" class="vk-msg"></div>
+  </div>
 </div>
+<script src="/vendor/vkid-sdk.js?v=2.6.14"></script>
 <script>
 (function () {
   "use strict";
-  var CLIENT_ID = "55010844";
-  var REDIRECT_URI = "https://app.myhappydays.pro";
-  var AUTH_URL = "https://id.vk.ru/authorize";
-  var TOKEN_URL = "https://id.vk.ru/oauth2/auth";
+  var APP_ID = 55010844;
+  var REDIRECT_URL = "https://app.myhappydays.pro";
   var SUPABASE_URL = "https://ocuxkbaiqtejdoxuydop.supabase.co";
   var SUPABASE_KEY = "sb_publishable_VR_4IZNa83NDoheAH5XGig_YrnikNYx";
-  var VERIFIER_KEY = "hd_vk_native_verifier";
-  var STATE_KEY = "hd_vk_native_state";
-  var lead = document.getElementById("vkLead");
-  var statusEl = document.getElementById("vkStatus");
-  var goBtn = document.getElementById("vkGo");
-  var started = false;
+  var params = new URLSearchParams(location.search);
+  var embed = params.get("embed") === "1" || window.parent !== window;
+  var parentOrigin = params.get("parentOrigin") || "https://app.myhappydays.pro";
+  var mountEl = document.getElementById("vkMount");
+  var msgEl = document.getElementById("vkMsg");
+  var titleEl = document.getElementById("vkTitle");
+  var subEl = document.getElementById("vkSub");
+  var cardEl = document.getElementById("vkCard");
+  var sending = false;
+
+  if (embed) {
+    document.body.classList.add("embed");
+    if (titleEl) titleEl.classList.add("hidden");
+    if (subEl) subEl.classList.add("hidden");
+    if (cardEl) cardEl.style.border = "0";
+    if (cardEl) cardEl.style.padding = "0";
+    if (cardEl) cardEl.style.background = "transparent";
+    if (cardEl) cardEl.style.boxShadow = "none";
+  }
 
   function bridge() {
     return window.AndroidVkBridge && typeof window.AndroidVkBridge.onSession === "function" ? window.AndroidVkBridge : null;
   }
-  function sendError(msg) {
-    var text = String(msg || "vk_error");
-    statusEl.textContent = text === "cancelled" ? "Вход отменён" : "Не удалось войти через VK ID. Попробуйте ещё раз.";
-    statusEl.className = "status err";
-    try { if (bridge() && typeof window.AndroidVkBridge.onError === "function") window.AndroidVkBridge.onError(text); } catch (e) {}
+  function setMsg(text) {
+    if (msgEl) msgEl.textContent = text || "";
   }
-  function setStatus(msg, isErr) {
-    statusEl.textContent = msg || "";
-    statusEl.className = "status" + (isErr ? " err" : "");
-  }
-  function b64url(bytes) {
-    var bin = "";
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-  }
-  function rand(n) {
-    var a = new Uint8Array(n);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
-    else for (var i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256);
-    return b64url(a);
-  }
-  function sha256(text) {
-    if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject(new Error("no_crypto"));
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
-      return b64url(new Uint8Array(buf));
+  function showFallback() {
+    if (!mountEl) return;
+    mountEl.innerHTML = "";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vk-btn";
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg><span>Войти через VK ID</span>';
+    btn.addEventListener("click", function () {
+      setMsg("");
+      mount();
     });
+    mountEl.appendChild(btn);
   }
-  function cleanUrl() {
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  function fail(text) {
+    setMsg(text || "Не удалось войти через VK ID. Попробуйте ещё раз.");
+    if (!mountEl || !mountEl.querySelector(".vk-btn")) showFallback();
   }
-  function getParam(name) {
-    try { return new URLSearchParams(location.search).get(name) || ""; } catch (e) { return ""; }
-  }
-
-  function startAuth() {
-    if (started) return;
-    started = true;
-    goBtn.disabled = true;
-    setStatus("Переходим к VK ID…");
-    var verifier = rand(48);
-    var state = rand(16);
-    try {
-      localStorage.setItem(VERIFIER_KEY, verifier);
-      localStorage.setItem(STATE_KEY, state);
-    } catch (e) {}
-    sha256(verifier).then(function (challenge) {
-      var qs = new URLSearchParams();
-      qs.set("response_type", "code");
-      qs.set("client_id", CLIENT_ID);
-      qs.set("redirect_uri", REDIRECT_URI);
-      qs.set("scope", "email");
-      qs.set("state", state);
-      qs.set("code_challenge", challenge);
-      qs.set("code_challenge_method", "S256");
-      location.href = AUTH_URL + "?" + qs.toString();
-    }).catch(function () {
-      setStatus("Не удалось подготовить вход. Обновите страницу.", true);
-      sendError("crypto_unavailable");
-    });
-  }
-
-  function exchangeCode(code, deviceId, stateParam) {
-    var verifier = "";
-    var savedState = "";
-    try {
-      verifier = localStorage.getItem(VERIFIER_KEY) || "";
-      savedState = localStorage.getItem(STATE_KEY) || "";
-    } catch (e) {}
-    if (!verifier) {
-      sendError("missing_verifier");
-      return;
-    }
-    if (stateParam && savedState && stateParam !== savedState) {
-      sendError("state_mismatch");
-      return;
-    }
-    setStatus("Завершаем вход…");
-    var qs = new URLSearchParams();
-    qs.set("grant_type", "authorization_code");
-    qs.set("redirect_uri", REDIRECT_URI);
-    qs.set("client_id", CLIENT_ID);
-    qs.set("code_verifier", verifier);
-    if (stateParam || savedState) qs.set("state", stateParam || savedState);
-    if (deviceId) qs.set("device_id", deviceId);
-    var body = new URLSearchParams();
-    body.set("code", code);
-    fetch(TOKEN_URL + "?" + qs.toString(), {
+  function loginWithVKToken(vkToken) {
+    return fetch(SUPABASE_URL + "/functions/v1/hd-vk-auth", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString()
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ access_token: vkToken })
     }).then(function (res) {
       return res.json().catch(function () { return null; }).then(function (data) {
-        if (!res.ok || !data || !data.access_token) {
-          throw new Error((data && (data.error_description || data.error || data.error_msg)) || ("vk_http_" + res.status));
+        if (!res.ok || !data || !data.ok || !data.access_token) {
+          throw new Error(String((data && (data.error || data.detail)) || ("auth_http_" + res.status)));
         }
-        return data.access_token;
+        return data;
       });
-    }).then(function (vkToken) {
-      return fetch(SUPABASE_URL + "/functions/v1/hd-vk-auth", {
-        method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + SUPABASE_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ access_token: vkToken })
-      }).then(function (res) {
-        return res.json().catch(function () { return null; }).then(function (data) {
-          if (!res.ok || !data || !data.ok || !data.access_token) {
-            throw new Error((data && (data.error || data.detail)) || ("auth_http_" + res.status));
-          }
-          return data;
-        });
-      });
-    }).then(function (session) {
-      try {
-        localStorage.removeItem(VERIFIER_KEY);
-        localStorage.removeItem(STATE_KEY);
-      } catch (e) {}
-      var b = bridge();
-      if (!b) {
-        sendError("bridge_unavailable");
-        return;
-      }
-      cleanUrl();
-      setStatus("Вход выполнен. Возвращаемся в приложение…");
-      try { bridge().onSession(JSON.stringify(session)); } catch (e) { sendError("bridge_error"); }
-    }).catch(function (err) {
-      var msg = err && err.message ? err.message : "vk_exchange_failed";
-      if (window.console && console.warn) console.warn("VK native login error", msg);
-      sendError(msg);
     });
   }
-
-  function boot() {
-    var code = getParam("code");
-    var error = getParam("error") || getParam("error_description");
-    var errorCode = getParam("error_code");
-    var state = getParam("state");
-    var deviceId = getParam("device_id");
-    if (error || errorCode) {
-      cleanUrl();
-      sendError(error || errorCode);
+  function finish(token) {
+    if (!token || sending) return;
+    sending = true;
+    if (embed) {
+      try {
+        window.parent.postMessage({ type: "hd-vk-token", access_token: token }, parentOrigin);
+      } catch (e) {
+        sending = false;
+        fail("Не удалось передать вход в приложение");
+      }
       return;
     }
-    if (!bridge()) {
-      lead.textContent = "Откройте эту страницу из приложения HappyDays.";
-      setStatus("Приложение не найдено", true);
-      return;
-    }
-    if (code) {
-      lead.textContent = "Подтверждаем вход…";
-      cleanUrl();
-      exchangeCode(code, deviceId, state);
-      return;
-    }
-    lead.textContent = "Для входа откроется страница VK ID. Разрешите доступ приложению HappyDays.";
-    goBtn.classList.remove("hidden");
-    goBtn.addEventListener("click", startAuth);
-    // Автоматически продолжаем, чтобы пользователю не пришлось нажимать лишний раз.
-    setTimeout(function () { if (!started) startAuth(); }, 150);
+    loginWithVKToken(token).then(function (session) {
+      var b = bridge();
+      if (!b) {
+        sending = false;
+        fail("Откройте эту страницу из приложения HappyDays");
+        return;
+      }
+      try {
+        b.onSession(JSON.stringify(session));
+      } catch (e) {
+        sending = false;
+        fail("Не удалось передать вход в приложение");
+      }
+    }).catch(function (err) {
+      sending = false;
+      fail(err && err.message ? "Ошибка входа: " + err.message : "Не удалось войти через VK ID. Попробуйте ещё раз.");
+    });
   }
-
-  boot();
+  function exchangeAndSend(code, deviceId) {
+    var VKID = window.VKIDSDK;
+    if (!VKID || !VKID.Auth || typeof VKID.Auth.exchangeCode !== "function") {
+      fail("VK ID недоступен. Попробуйте ещё раз.");
+      return;
+    }
+    setMsg("");
+    VKID.Auth.exchangeCode(code, deviceId || "").then(function (data) {
+      var token = data && (data.access_token || (data.data && data.data.access_token));
+      if (!token) throw new Error("VK ID не вернул токен");
+      finish(token);
+    }).catch(function (err) {
+      fail("Не удалось войти через VK ID. Попробуйте ещё раз.");
+      if (window.console && console.warn) console.warn("VK ID exchange error", err && err.message || err);
+    });
+  }
+  function mount() {
+    var VKID = window.VKIDSDK;
+    if (!VKID) {
+      fail("VK ID не загрузился. Проверьте соединение и попробуйте ещё раз.");
+      return;
+    }
+    try {
+      VKID.Config.init({
+        app: APP_ID,
+        redirectUrl: REDIRECT_URL,
+        responseMode: VKID.ConfigResponseMode.Callback,
+        source: VKID.ConfigSource.LOWCODE,
+        scope: ""
+      });
+      mountEl.innerHTML = "";
+      var oneTap = new VKID.OneTap();
+      oneTap.render({
+        container: mountEl,
+        fastAuthEnabled: false,
+        showAlternativeLogin: true,
+        styles: { height: 46, borderRadius: 12 }
+      })
+      .on(VKID.WidgetEvents.ERROR, function (err) {
+        var code = err && typeof err.code === "number" ? err.code : -1;
+        if (window.console && console.warn) console.warn("VK ID widget error", code, err && err.text || "");
+        if (code === 0 || code === 1) {
+          fail("Кнопка VK ID не загрузилась. Нажмите, чтобы попробовать снова.");
+        }
+      })
+      .on(VKID.OneTapInternalEvents.LOGIN_SUCCESS, function (payload) {
+        if (!payload || !payload.code) {
+          fail("VK ID не вернул код входа");
+          return;
+        }
+        exchangeAndSend(payload.code, payload.device_id || "");
+      });
+    } catch (e) {
+      fail("Не удалось показать кнопку VK ID");
+    }
+  }
+  mount();
 })();
 </script>
 </body>
