@@ -342,7 +342,14 @@
     mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { var m = document.getElementById("hdSupportModal"); if (m && m.classList.contains("on")) close(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var rm = document.getElementById("hdReportModal");
+      if (rm) { closeReportMenu(); return; }
+      var m = document.getElementById("hdSupportModal");
+      if (m && m.classList.contains("on")) close();
+    }
+  });
 
   function checkIncoming() {
     var s = session();
@@ -368,23 +375,98 @@
 
   window.hdOpenSupport = open;
   window.hdCloseSupport = close;
-  window.hdReportContent = function (mediaId, kind, author) {
+  var REPORT_REASONS = [
+    { id: "drugs", label: "Пропаганда наркотиков" },
+    { id: "extremism", label: "Экстремизм и терроризм" },
+    { id: "violence", label: "Призывы к насилию и угрозы" },
+    { id: "abuse", label: "Оскорбления, травля, разжигание ненависти" },
+    { id: "minor", label: "Угроза безопасности ребёнку" },
+    { id: "sexual", label: "Порнография и сексуальный контент" },
+    { id: "fraud", label: "Мошенничество, спам, реклама" },
+    { id: "weapons", label: "Оружие и взрывчатые вещества" },
+    { id: "selfharm", label: "Самоповреждение и суицид" },
+    { id: "privacy", label: "Персональные данные и доксинг" },
+    { id: "other", label: "Другое" }
+  ];
+  function injectReportCss() {
+    if (document.getElementById("hdReportCss")) return;
+    var st = document.createElement("style");
+    st.id = "hdReportCss";
+    st.textContent = [
+      "#hdReportModal{position:fixed;inset:0;z-index:22500;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,6,23,.62);backdrop-filter:blur(6px);font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif}",
+      ".hd-rep-card{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#fff;color:#111827;border-radius:22px 22px 0 0;padding:6px 14px 18px;box-shadow:0 -12px 50px rgba(0,0,0,.28);border:1px solid #e5e7eb}",
+      "body.hd-dark .hd-rep-card{background:#111827;color:#f1f5f9;border-color:#1f2937}",
+      ".hd-rep-handle{width:42px;height:4px;border-radius:999px;background:rgba(148,163,184,.45);margin:6px auto 14px}",
+      ".hd-rep-title{font-size:16px;font-weight:800;letter-spacing:-.02em;margin:0 4px 4px}",
+      ".hd-rep-sub{font-size:12px;line-height:1.4;opacity:.65;margin:0 4px 12px}",
+      ".hd-rep-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:13px 12px;border:1px solid #e5e7eb;background:#f8fafc;color:inherit;border-radius:14px;margin:0 0 8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}",
+      "body.hd-dark .hd-rep-item{background:#1f2937;border-color:#334155}",
+      ".hd-rep-item:active{transform:scale(.99)}",
+      ".hd-rep-cancel{width:100%;min-height:46px;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px;font-family:inherit}"
+    ].join("");
+    document.head.appendChild(st);
+  }
+  function closeReportMenu() {
+    var m = document.getElementById("hdReportModal");
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+  }
+  function submitReport(mediaId, kind, author, reason) {
+    closeReportMenu();
     try {
-      if (!mediaId) return;
-      var ok = true;
-      try { ok = typeof window.confirm === "function" ? window.confirm("Пожаловаться на это медиа?") : true; } catch (e) { ok = true; }
-      if (!ok) return;
       var ctx = context();
       ctx.page = "album";
       ctx.reported_author = String(author || "").slice(0, 80);
-      rpc("hd_support_report_media", { p_media_id: String(mediaId), p_reason: "Жалоба на медиа из альбома (" + (kind || "медиа") + ")", p_context: ctx }).then(function (res) {
+      ctx.report_category = reason.id;
+      ctx.report_category_title = reason.label;
+      rpc("hd_support_report_media", {
+        p_media_id: String(mediaId),
+        p_reason: "Жалоба на медиа из альбома: " + reason.label,
+        p_context: ctx
+      }).then(function (res) {
         if (res && res.ok) toast("Жалоба отправлена. Спасибо!");
         else toast(res && res.error === "NOT_FOUND" ? "Фото уже удалено из альбома" : "Не удалось отправить жалобу");
       }).catch(function () { toast("Нет соединения. Попробуйте ещё раз"); });
     } catch (e) {
-      try { window.hdReportError && window.hdReportError("report", String(e && e.message || e)); } catch (e2) {}
       toast("Не удалось отправить жалобу");
     }
+  }
+  function openReportMenu(mediaId, kind, author) {
+    try {
+      if (!mediaId) return;
+      closeReportMenu();
+      injectReportCss();
+      var m = document.createElement("div");
+      m.id = "hdReportModal";
+      m.setAttribute("role", "dialog");
+      m.setAttribute("aria-modal", "true");
+      m.setAttribute("aria-label", "Причина жалобы");
+      var card = document.createElement("div");
+      card.className = "hd-rep-card";
+      card.innerHTML = '<div class="hd-rep-handle"></div><div class="hd-rep-title">Пожаловаться на медиа</div><div class="hd-rep-sub">Выберите причину — жалоба уйдёт модераторам HappyDays.</div>';
+      REPORT_REASONS.forEach(function (r) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "hd-rep-item";
+        b.setAttribute("data-reason", r.id);
+        b.innerHTML = '<span>' + esc(r.label) + '</span><span aria-hidden="true" style="opacity:.45;font-size:18px;line-height:1;">›</span>';
+        b.onclick = function (ev) { ev.stopPropagation(); submitReport(mediaId, kind, author, r); };
+        card.appendChild(b);
+      });
+      var cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "hd-rep-cancel";
+      cancel.textContent = "Отмена";
+      cancel.onclick = function (ev) { ev.stopPropagation(); closeReportMenu(); };
+      card.appendChild(cancel);
+      m.appendChild(card);
+      m.onclick = function (ev) { if (ev.target === m) closeReportMenu(); };
+      document.body.appendChild(m);
+    } catch (e) {
+      toast("Не удалось открыть меню жалобы");
+    }
+  }
+  window.hdReportContent = function (mediaId, kind, author) {
+    openReportMenu(mediaId, kind, author);
   };
   window.hdBlockAuthor = function (author) {
     toast("Чтобы заблокировать автора, нажмите «Пожаловаться» на конкретном фото");
