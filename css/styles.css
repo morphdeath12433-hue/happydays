@@ -183,3 +183,10 @@ body.hd-t-main:not(.guest-fullscreen-mode) #screenPool{display:none !important;v
 #hdTView .hd-t-head .hd-t-btn.hd-wiz-preview:active{transform:scale(.98);}
 #hdTView .hd-t-head .hd-t-btn.hd-wiz-preview svg{width:18px;height:18px;display:block;flex:0 0 18px;}
 body.hd-dark #hdTView .hd-t-head .hd-t-btn.hd-wiz-preview{background:#1e1b4b;color:#c7d2fe;border-color:#4338ca;box-shadow:none;}
+
+/* Ссылки на информационные страницы в окне входа */
+.hd-auth-pages{font-size:10.5px;line-height:1.5;color:#6b7280;text-align:center;}
+.hd-auth-pages a{color:#6366f1;text-decoration:none;}
+.hd-auth-pages a:hover{text-decoration:underline;}
+html.hd-dark .hd-auth-pages,body.hd-dark .hd-auth-pages{color:#94a3b8 !important;}
+html.hd-dark .hd-auth-pages a,body.hd-dark .hd-auth-pages a{color:#a5b4fc !important;}
