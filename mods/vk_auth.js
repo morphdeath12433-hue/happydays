@@ -242,11 +242,22 @@
       user: {
         id: String(u.id || ""),
         name: String(u.name || "Пользователь VK"),
-        email: ""
+        email: String(u.email || ""),
+        avatar_url: String(u.avatar_url || ""),
+        vk_id: String(u.vk_id || "")
       },
       created_at: Date.now()
     };
     localStorage.setItem("hd_session_v1", JSON.stringify(session));
+    try {
+      var vkUid = String(u.id || "");
+      var vkAvatar = String(u.avatar_url || "");
+      if (vkUid && /^https?:\/\//i.test(vkAvatar)) {
+        localStorage.setItem("hd_avatar_v1_" + vkUid, vkAvatar);
+        localStorage.setItem("hd_avatar_v1_local", vkAvatar);
+        document.dispatchEvent(new CustomEvent("hd-avatar-changed"));
+      }
+    } catch (eAv) {}
     try { if (typeof window.applySessionUI === "function") window.applySessionUI(); } catch (e) {}
     try { if (typeof window.switchScreen === "function") window.switchScreen(0); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("hd-auth-changed")); } catch (e) {}
