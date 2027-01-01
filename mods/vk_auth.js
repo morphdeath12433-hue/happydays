@@ -56,8 +56,49 @@
       ".hd-vk-widget>div{max-width:100%;}" +
       ".hd-vk-widget iframe{max-width:100%!important;display:block;border:0;}" +
       ".hd-vk-widget .hd-vk-fallback{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:46px!important;border-radius:12px!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;border:1px solid transparent!important;box-sizing:border-box!important;padding:0 18px!important;background:#0077FF!important;color:#fff!important;}" +
+      ".hd-vk-widget .hd-vk-native-btn{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:46px!important;border-radius:12px!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;border:1px solid transparent!important;box-sizing:border-box!important;padding:0 18px!important;background:#0077FF!important;color:#fff!important;font-family:inherit!important;}" +
+      ".hd-vk-widget .hd-vk-native-ico{width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:flex-start;margin-right:12px;}" +
+      ".hd-vk-widget .hd-vk-native-ico svg{width:22px;height:22px;fill:#fff;display:block;}" +
       ".hd-vk-widget .hd-vk-note{font-size:11px;line-height:1.3;color:#6b7280;text-align:center;padding:6px 4px 0;}";
     document.head.appendChild(st);
+  }
+
+  function hasNativeVK() {
+    return !!(window.AndroidAuth && typeof window.AndroidAuth.signInWithVK === "function");
+  }
+
+  function VK_LOGO_SVG() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>';
+  }
+
+  function mountNativeVK(container) {
+    if (!container) return;
+    ensureCss();
+    container.classList.add("hd-vk-widget");
+    container.setAttribute("data-vk-mounted", "native");
+    container.innerHTML = "";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hd-vk-native-btn";
+    btn.innerHTML = '<span class="hd-vk-native-ico">' + VK_LOGO_SVG() + '</span><span>Войти через VK ID</span>';
+    btn.addEventListener("click", function () { startNativeVK(); });
+    container.appendChild(btn);
+  }
+
+  function startNativeVK() {
+    if (loginBusy) return;
+    if (!hasNativeVK()) {
+      toast("Обновите приложение, чтобы войти через VK ID");
+      return;
+    }
+    loginBusy = true;
+    try {
+      window.AndroidAuth.signInWithVK();
+    } catch (e) {
+      loginBusy = false;
+      logWarn("VK native login call error", errText(e));
+      toast("Не удалось открыть VK ID. Попробуйте ещё раз.");
+    }
   }
 
   function isGateVisible() {
@@ -128,6 +169,10 @@
 
   function mountOneTap(container) {
     if (!container) return;
+    if (hasNativeVK()) {
+      mountNativeVK(container);
+      return;
+    }
     ensureCss();
     container.classList.add("hd-vk-widget");
     if (container.getAttribute("data-vk-mounted") === "1" || container.getAttribute("data-vk-mounted") === "loading") return;
@@ -308,6 +353,10 @@
   }
 
   function startVK() {
+    if (hasNativeVK()) {
+      startNativeVK();
+      return;
+    }
     var mount = document.querySelector("[data-hd-vk-widget]");
     if (mount) {
       if (mount.getAttribute("data-vk-mounted") !== "1") {
@@ -331,6 +380,27 @@
     }
     toast("Обновите страницу, чтобы войти через VK ID");
   }
+
+  window.__hdNativeVkSession = function (data) {
+    loginBusy = false;
+    try {
+      if (!data || !data.access_token) {
+        toast("Не удалось войти через VK ID. Попробуйте ещё раз.");
+        return;
+      }
+      applyVKSession(data);
+    } catch (e) {
+      logWarn("VK native session apply error", errText(e));
+      toast("Не удалось войти через VK ID. Попробуйте ещё раз.");
+    }
+  };
+  window.__hdNativeVkError = function (message) {
+    loginBusy = false;
+    var msg = String(message || "");
+    if (msg === "cancelled") return;
+    logWarn("VK native login error", msg);
+    toast("Не удалось войти через VK ID. Попробуйте ещё раз.");
+  };
 
   function hook() {
     if (window.__hdVkHooked) return;
