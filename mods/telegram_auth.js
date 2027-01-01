@@ -25,6 +25,7 @@
     var n = document.createElement(tag);
     if (attrs) for (var k in attrs) {
       if (k === "style") n.style.cssText = attrs[k];
+      else if (k === "className") n.className = attrs[k];
       else if (k === "text") n.textContent = attrs[k];
       else n.setAttribute(k, attrs[k]);
     }
