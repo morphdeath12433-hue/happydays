@@ -47,3 +47,9 @@ li{margin:4px 0}
   .legal-owner{border-top-color:#1f2937}
   .btn.ghost{color:#a5b4fc;border-color:#3730a3}
 }
+
+/* Таблицы цен и реквизитов */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f9fafb;font-weight:700}
+@media (prefers-color-scheme:dark){th,td{border-color:#1f2937}th{background:#0f172a}}
