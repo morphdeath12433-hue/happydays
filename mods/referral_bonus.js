@@ -60,7 +60,7 @@
             await Promise.race([Promise.resolve(rpc).catch(function(){}),new Promise(function(res){setTimeout(res,800);})]);
           }
         }catch(e){}
-        var url="https://github.com/morphdeath12433-hue/happydays/releases/latest";
+        var url="https://s3.ru1.storage.beget.cloud/4ac5bef815f5-hd/app/happydays-latest.apk";
         try{
           var cached=sessionStorage.getItem("hd_referral_apk_url");
           if(cached)url=cached;
