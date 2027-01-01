@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /invite/
+Disallow: /vk-login.html
+Disallow: /happydays.html
+Disallow: /404.html
+
+Sitemap: https://app.myhappydays.pro/sitemap.xml
