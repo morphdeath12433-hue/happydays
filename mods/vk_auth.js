@@ -74,6 +74,7 @@
   function mountNativeVK(container) {
     if (!container) return;
     ensureCss();
+    try { container.dataset.oauthReplaced = "1"; } catch (e) {}
     container.classList.add("hd-vk-widget");
     container.setAttribute("data-vk-mounted", "native");
     container.innerHTML = "";
@@ -169,6 +170,7 @@
 
   function mountOneTap(container) {
     if (!container) return;
+    try { container.dataset.oauthReplaced = "1"; } catch (e) {}
     if (hasNativeVK()) {
       mountNativeVK(container);
       return;
@@ -339,6 +341,7 @@
     var mount = document.createElement("div");
     mount.className = "hd-vk-widget";
     mount.setAttribute("data-hd-vk-widget", "1");
+    try { mount.dataset.oauthReplaced = "1"; } catch (e) {}
     vkBtn.parentNode.replaceChild(mount, vkBtn);
     mountOneTap(mount);
   }
