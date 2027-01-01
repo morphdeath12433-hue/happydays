@@ -410,7 +410,17 @@
     var m = document.getElementById("hdReportModal");
     if (m && m.parentNode) m.parentNode.removeChild(m);
   }
-  function submitReport(mediaId, kind, author, reason) {
+  function sendReportRpc(ctx, mediaId, reason) {
+    return rpc("hd_support_report_media", {
+      p_media_id: String(mediaId),
+      p_reason: "Жалоба на медиа из альбома: " + reason.label,
+      p_context: ctx
+    }).then(function (res) {
+      if (res && res.ok) toast("Жалоба отправлена. Спасибо!");
+      else toast(res && res.error === "NOT_FOUND" ? "Фото уже удалено из альбома" : "Не удалось отправить жалобу");
+    }).catch(function () { toast("Нет соединения. Попробуйте ещё раз"); });
+  }
+  function submitReport(mediaId, kind, author, reason, extra) {
     closeReportMenu();
     try {
       var ctx = context();
@@ -418,19 +428,35 @@
       ctx.reported_author = String(author || "").slice(0, 80);
       ctx.report_category = reason.id;
       ctx.report_category_title = reason.label;
-      rpc("hd_support_report_media", {
-        p_media_id: String(mediaId),
-        p_reason: "Жалоба на медиа из альбома: " + reason.label,
-        p_context: ctx
-      }).then(function (res) {
-        if (res && res.ok) toast("Жалоба отправлена. Спасибо!");
-        else toast(res && res.error === "NOT_FOUND" ? "Фото уже удалено из альбома" : "Не удалось отправить жалобу");
-      }).catch(function () { toast("Нет соединения. Попробуйте ещё раз"); });
+      var act = typeof window.hdGetActiveEvent === "function" ? window.hdGetActiveEvent() : null;
+      var slug = String(extra && extra.eventSlug || (act && act.slug) || "");
+      var inv = String(extra && extra.eventId || (act && act.id) || "");
+      var mediaUrl = String(extra && extra.dataUrl || "");
+      if (inv) ctx.invitation_id = inv.slice(0, 64);
+      if (extra && extra.name) ctx.media_name = String(extra.name).slice(0, 80);
+      if (extra && extra.type) ctx.media_type = extra.type === "video" ? "video" : "image";
+      var thumb = String(extra && extra.thumb || "");
+      if (/^https?:\/\//i.test(thumb)) ctx.media_thumb = thumb.slice(0, 1500);
+      var finish = function (url) {
+        if (url) ctx.media_url = String(url).slice(0, 1500);
+        sendReportRpc(ctx, mediaId, reason);
+      };
+      if (/^https?:\/\//i.test(mediaUrl)) { finish(mediaUrl); return; }
+      if (/^data:/i.test(mediaUrl) && typeof window.hdUploadDataUrl === "function" && slug && inv) {
+        try {
+          toast("Загружаем медиа в облако…");
+          window.hdUploadDataUrl(mediaUrl, "album", (extra && extra.name) || (extra && extra.type === "video" ? "video.mp4" : "photo.jpg"), { albumSlug: slug, albumInvitationId: inv })
+            .then(function (url) { finish(url || ""); })
+            .catch(function () { finish(""); });
+          return;
+        } catch (eUpload) {}
+      }
+      finish("");
     } catch (e) {
       toast("Не удалось отправить жалобу");
     }
   }
-  function openReportMenu(mediaId, kind, author) {
+  function openReportMenu(mediaId, kind, author, extra) {
     try {
       if (!mediaId) return;
       closeReportMenu();
@@ -449,7 +475,7 @@
         b.className = "hd-rep-item";
         b.setAttribute("data-reason", r.id);
         b.innerHTML = '<span>' + esc(r.label) + '</span><span aria-hidden="true" style="opacity:.45;font-size:18px;line-height:1;">›</span>';
-        b.onclick = function (ev) { ev.stopPropagation(); submitReport(mediaId, kind, author, r); };
+        b.onclick = function (ev) { ev.stopPropagation(); submitReport(mediaId, kind, author, r, extra); };
         card.appendChild(b);
       });
       var cancel = document.createElement("button");
@@ -465,8 +491,8 @@
       toast("Не удалось открыть меню жалобы");
     }
   }
-  window.hdReportContent = function (mediaId, kind, author) {
-    openReportMenu(mediaId, kind, author);
+  window.hdReportContent = function (mediaId, kind, author, extra) {
+    openReportMenu(mediaId, kind, author, extra);
   };
   window.hdBlockAuthor = function (author) {
     toast("Чтобы заблокировать автора, нажмите «Пожаловаться» на конкретном фото");
