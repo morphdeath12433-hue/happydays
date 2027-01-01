@@ -252,6 +252,20 @@
     try {
       var vkUid = String(u.id || "");
       var vkAvatar = String(u.avatar_url || "");
+      if (vkUid && vkAvatar) {
+        var vkName = String(u.name || "").trim();
+        ["hd_profile_v1", "hdtest_profile_v1"].forEach(function (pk) {
+          try {
+            var pr = JSON.parse(localStorage.getItem(pk) || "null");
+            if (pr && typeof pr === "object") {
+              if (vkName) pr.name = vkName;
+              pr._uid = vkUid;
+              pr._syncPending = false;
+              localStorage.setItem(pk, JSON.stringify(pr));
+            }
+          } catch (ePr) {}
+        });
+      }
       if (vkUid && /^https?:\/\//i.test(vkAvatar)) {
         localStorage.setItem("hd_avatar_v1_" + vkUid, vkAvatar);
         localStorage.setItem("hd_avatar_v1_local", vkAvatar);
